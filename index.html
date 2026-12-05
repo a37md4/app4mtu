@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منظومة المدرس الذكي Pro | إدارة الصفوف والتقارير المدرسية</title>
+    <title>منظومة المدرس الذكي Pro | الإصدار المطوّر</title>
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="المدرس الذكي">
+    <link rel="manifest" href="./manifest.json" id="pwa-manifest-link">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="apple-touch-icon" id="pwa-apple-icon">
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for icons -->
@@ -198,15 +207,716 @@
             display: none;
         }
         #main-app-container { display: flex; }
-    </style>
+
+
+        /* ===== Modern Pro UI layer (visual-only overrides; original workflow preserved) ===== */
+        :root { color-scheme: light; --ui-ink:#111827; --ui-muted:#64748b; --ui-line:#e5eaf2; --ui-blue:#4f46e5; --ui-cyan:#06b6d4; --ui-gold:#f5b942; }
+        * { -webkit-tap-highlight-color: transparent; }
+        body.app-stage { background: radial-gradient(circle at 18% 12%, #26345b 0, transparent 30%), linear-gradient(145deg,#080f20,#15213b 58%,#101827); }
+        #main-app-container { background: #f4f7fc; isolation:isolate; box-shadow: 0 28px 90px rgba(0,0,0,.45); }
+        #app-header { background:linear-gradient(132deg,#0b1225 0%,#172554 54%,#182b48 100%); box-shadow:0 16px 36px rgba(15,23,42,.22); border-radius:0 0 28px 28px; }
+        #app-header:before { content:""; position:absolute; width:210px; height:210px; left:-95px; top:-125px; border-radius:50%; background:radial-gradient(circle,rgba(34,211,238,.22),transparent 68%); pointer-events:none; }
+        #app-header:after { content:""; position:absolute; width:160px; height:160px; right:-90px; bottom:-95px; border-radius:50%; background:radial-gradient(circle,rgba(245,185,66,.18),transparent 68%); pointer-events:none; }
+        #header-title { font-size:19px; letter-spacing:-.45px; }
+        #header-subtitle { color:#bdc8dc; font-size:10px; }
+        #header-logo-container { border-radius:15px; background:linear-gradient(145deg,rgba(245,185,66,.22),rgba(255,255,255,.04)); box-shadow:0 8px 22px rgba(0,0,0,.16); }
+        #local-status-badge { border-radius:999px; padding:6px 10px; background:rgba(16,185,129,.12); }
+        .header-stats { gap:7px; }
+        .header-stats > div { background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.075); padding:6px 8px; border-radius:11px; white-space:nowrap; }
+        .global-search-box { background:rgba(255,255,255,.095); border:1px solid rgba(255,255,255,.13); box-shadow:inset 0 1px 0 rgba(255,255,255,.05); }
+        .global-search-box:focus-within { border-color:rgba(103,232,249,.55); background:rgba(255,255,255,.13); }
+        .global-search-results { position:absolute; top:calc(100% + 8px); right:0; left:0; max-height:260px; overflow:auto; background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:7px; box-shadow:0 18px 40px rgba(2,6,23,.24); color:#0f172a; }
+        .global-result-item { width:100%; display:flex; align-items:center; justify-content:space-between; gap:9px; text-align:right; padding:10px; border-radius:13px; border:1px solid transparent; background:#fff; margin:2px 0; }
+        .global-result-item:active { background:#eef2ff; border-color:#c7d2fe; }
+        #app-content { padding-top:16px; padding-bottom:142px !important; scroll-behavior:smooth; }
+        .bottom-dock { position:absolute; z-index:35; left:0; right:0; bottom:0; width:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2,1fr); gap:7px; padding:10px 12px 12px; background:rgba(255,255,255,.94); border-top:1px solid rgba(203,213,225,.8); box-shadow:0 -12px 34px rgba(15,23,42,.10); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-radius:22px 22px 0 0; }
+        .nav-tile { min-width:0; height:45px; display:flex; align-items:center; justify-content:flex-start; gap:7px; padding:5px 8px; border:1px solid #e8edf5; border-radius:14px; background:linear-gradient(145deg,#fff,#f8faff); color:#64748b; transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease; }
+        .nav-tile:active { transform:scale(.97); }
+        .nav-tile .tab-icon-box { display:flex; align-items:center; justify-content:center; flex:0 0 29px; width:29px; height:29px; border-radius:10px; background:#eef2ff; color:#5965c9; font-size:12px; transition:all .2s ease; }
+        .nav-tile .nav-label { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; font-weight:800; color:#58657a; }
+        .nav-tile.active { border-color:#25345e; background:linear-gradient(135deg,#111b35,#24345e); box-shadow:0 7px 16px rgba(29,42,83,.2); }
+        .nav-tile.active .tab-icon-box { background:linear-gradient(145deg,#fbd778,#e8a82e); color:#17213c; box-shadow:0 4px 10px rgba(245,185,66,.2); }
+        .nav-tile.active .nav-label { color:#fff; }
+        #app-content .bg-white { box-shadow:0 5px 18px rgba(15,23,42,.045); }
+        #app-content .rounded-3xl { border-radius:21px !important; }
+        #app-content .rounded-2xl { border-radius:16px !important; }
+        #app-content [onclick] { transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease; }
+        #app-content [onclick]:active { transform:scale(.988); }
+        #app-content .bg-white.border, #app-content .border-slate-200 { border-color:#e6ebf3; }
+        #app-content input:not([type=checkbox]):not([type=radio]), #app-content select, #app-content textarea, #modal-body input:not([type=checkbox]):not([type=radio]), #modal-body select, #modal-body textarea { border-radius:12px; min-height:40px; }
+        #app-content button, #modal-body button { touch-action:manipulation; }
+        #app-content .text-xs { line-height:1.65; }
+        #app-content table { border-radius:12px; overflow:hidden; }
+        #action-modal { padding:10px; background:rgba(5,10,24,.72); backdrop-filter:blur(12px); }
+        #modal-box { border-radius:25px; border-color:#e7ebf3; box-shadow:0 26px 70px rgba(0,0,0,.28); }
+        #modal-title { font-size:14px; }
+        #modal-footer button { min-height:42px; border-radius:14px; }
+        #toast { border-radius:15px; box-shadow:0 14px 35px rgba(2,6,23,.24); }
+        .dashboard-hero { position:relative; overflow:hidden; border-radius:23px; padding:16px; color:white; background:linear-gradient(125deg,#101a35,#25396c 65%,#15516a); box-shadow:0 14px 28px rgba(20,38,77,.16); }
+        .dashboard-hero:after { content:""; position:absolute; width:150px; height:150px; left:-60px; bottom:-95px; border-radius:50%; background:rgba(34,211,238,.13); }
+        .dashboard-stat { padding:10px 8px; border-radius:14px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.11); text-align:center; }
+        .dashboard-action-card { position:relative; min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px; border:1px solid #e4eaf3; border-radius:18px; background:linear-gradient(145deg,#fff,#f9fbff); box-shadow:0 5px 14px rgba(15,23,42,.035); cursor:pointer; }
+        .dashboard-action-card:hover { border-color:#c7d2fe; box-shadow:0 10px 22px rgba(79,70,229,.09); }
+        .dashboard-action-card .action-icon { flex:0 0 42px; width:42px; height:42px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:16px; }
+        .dashboard-action-card h3 { font-size:11px; font-weight:900; color:#182238; margin-bottom:2px; }
+        .dashboard-action-card p { font-size:9px; line-height:1.55; color:#8190a7; }
+        .section-kicker { display:flex; align-items:center; gap:8px; color:#65748b; font-size:10px; font-weight:900; margin:15px 2px 9px; }
+        .section-kicker:after { content:""; flex:1; height:1px; background:#e4eaf2; }
+        .settings-action-list { background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; display:grid; gap:9px; }
+        .settings-action-list > div[onclick] { background:linear-gradient(145deg,#fff,#f9fbff); border:1px solid #e5ebf4; border-radius:17px; padding:12px !important; box-shadow:0 4px 13px rgba(15,23,42,.035); }
+        .settings-action-list > div[onclick]:hover { border-color:#c7d2fe; box-shadow:0 8px 19px rgba(79,70,229,.08); }
+        #app-content #behavior-subtab-body { margin-top:2px; }
+        #app-content .grid.grid-cols-4 > button { min-height:58px; border-radius:15px !important; border-color:#e5eaf3; background:linear-gradient(145deg,#fff,#f8faff); box-shadow:0 3px 10px rgba(15,23,42,.035); font-size:9px; }
+        #app-content .grid.grid-cols-4 > button.bg-slate-900 { background:linear-gradient(135deg,#111b35,#253a68) !important; border-color:#25345e !important; box-shadow:0 6px 15px rgba(29,42,83,.16); }
+        #app-content #rep-cat-btn-students, #app-content #rep-cat-btn-attendance, #app-content #rep-cat-btn-grades { border:1px solid #e2e8f0; border-radius:13px; min-height:38px; }
+        .registered-student-card { background:linear-gradient(145deg,#fff,#f8faff) !important; border-radius:16px !important; padding:11px !important; box-shadow:0 4px 14px rgba(15,23,42,.04); }
+        .registered-student-card h5 { font-size:11px !important; }
+        .registered-student-card button { min-height:30px; }
+        @media (max-width:380px) {
+            .bottom-dock { gap:5px; padding:8px 8px 10px; }
+            .nav-tile { padding:4px 5px; gap:5px; }
+            .nav-tile .tab-icon-box { flex-basis:26px; width:26px; height:26px; }
+            .nav-tile .nav-label { font-size:9px; }
+            #app-header { padding-left:15px; padding-right:15px; }
+            .header-stats > div { padding:5px 6px; font-size:9px; }
+        }
+        @media print {
+            .bottom-dock, .global-search-wrap { display:none !important; }
+            #app-content { padding-bottom:0 !important; }
+        }
+
+    
+
+        /* ===== Calm luminous interface · single-row navigation ===== */
+        :root {
+            --ui-ink:#26364b; --ui-muted:#7b8ba1; --ui-line:#e5ebf2;
+            --ui-blue:#7696c7; --ui-cyan:#8bbfc4; --ui-gold:#d9b978;
+            --ui-surface:#ffffff; --ui-soft:#f5f8fc;
+        }
+        body.app-stage {
+            background:radial-gradient(circle at 12% 8%,#e6eff9 0,transparent 34%),
+                       radial-gradient(circle at 90% 90%,#e4f2ef 0,transparent 32%),
+                       linear-gradient(145deg,#eef3f9,#e9eff6 60%,#f3f6fa) !important;
+        }
+        #main-app-container {
+            background:#f7f9fc !important;
+            border-color:#dce5ef !important;
+            box-shadow:0 24px 70px rgba(69,91,119,.18) !important;
+        }
+        #app-header {
+            color:#2b3d54 !important;
+            background:linear-gradient(135deg,#f7faff 0%,#edf4fb 53%,#eef7f5 100%) !important;
+            border-bottom:1px solid #e4ebf3 !important;
+            box-shadow:0 10px 28px rgba(90,112,140,.08) !important;
+        }
+        #app-header:before { background:radial-gradient(circle,rgba(145,177,213,.24),transparent 70%) !important; }
+        #app-header:after { background:radial-gradient(circle,rgba(160,204,192,.22),transparent 70%) !important; }
+        #header-title { color:#2c4058 !important; }
+        #header-subtitle { color:#8494a9 !important; }
+        #school-header-title { color:#50647d !important; }
+        #header-logo-container { background:linear-gradient(145deg,#edf3fb,#e6f0f2) !important; border-color:#dce7ef !important; box-shadow:0 5px 14px rgba(80,105,135,.08) !important; }
+        #header-main-icon { color:#819dc1 !important; }
+        #local-status-badge { background:#e8f4ed !important; color:#5c9b79 !important; border-color:#d5eadc !important; }
+        #local-status-badge .bg-emerald-400 { background:#82b99a !important; }
+        .header-stats { border-color:#e0e8f0 !important; }
+        .header-stats > div { background:rgba(255,255,255,.72) !important; border:1px solid #e4ebf2 !important; color:#8292a7 !important; border-radius:12px !important; }
+        .header-stats > div strong { color:#405772 !important; }
+        .header-stats .text-amber-400 { color:#c9a96c !important; }
+        .header-stats .text-sky-400 { color:#83a9c8 !important; }
+        .header-stats .text-emerald-400 { color:#80ad9c !important; }
+        .global-search-box { background:rgba(255,255,255,.88) !important; border:1px solid #e0e8f0 !important; box-shadow:0 5px 14px rgba(67,91,121,.045) !important; }
+        .global-search-box:focus-within { border-color:#b6c9df !important; background:#fff !important; }
+        .global-search-box > i { color:#91a9c6 !important; }
+        .global-search-box input { color:#40536c !important; }
+        .global-search-box input::placeholder { color:#a0adbd !important; }
+        .global-search-box > span { color:#9aa8b8 !important; }
+        #app-content { padding-top:14px !important; padding-bottom:98px !important; background:linear-gradient(180deg,#f7f9fc 0%,#f4f7fb 100%) !important; }
+
+        /* One compact horizontal row. Each of the eight tabs remains directly accessible. */
+        .bottom-dock {
+            position:absolute !important; left:0 !important; right:0 !important; bottom:0 !important;
+            width:100% !important; height:78px !important; box-sizing:border-box !important;
+            display:grid !important; grid-template-columns:repeat(8,minmax(0,1fr)) !important;
+            grid-template-rows:1fr !important; gap:2px !important;
+            padding:7px 5px calc(7px + env(safe-area-inset-bottom)) !important;
+            overflow:hidden !important; white-space:nowrap !important;
+            background:rgba(255,255,255,.94) !important; border-top:1px solid #e3eaf1 !important;
+            box-shadow:0 -9px 27px rgba(73,96,125,.09) !important;
+            border-radius:19px 19px 0 0 !important; backdrop-filter:blur(22px) !important;
+        }
+        .nav-tile {
+            min-width:0 !important; width:100% !important; height:62px !important;
+            padding:4px 1px !important; margin:0 !important; gap:3px !important;
+            display:flex !important; flex-direction:column !important;
+            align-items:center !important; justify-content:center !important;
+            border:1px solid transparent !important; border-radius:13px !important;
+            background:transparent !important; box-shadow:none !important;
+        }
+        .nav-tile .tab-icon-box {
+            flex:0 0 27px !important; width:27px !important; height:27px !important;
+            border-radius:9px !important; background:#f0f4f9 !important;
+            color:#8b9db4 !important; font-size:11px !important;
+        }
+        .nav-tile .nav-label {
+            display:block !important; width:100% !important; max-width:100% !important;
+            overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap !important;
+            text-align:center !important; font-size:7.5px !important; line-height:1.25 !important;
+            font-weight:800 !important; color:#8a99ac !important;
+        }
+        .nav-tile.active { background:#edf3fb !important; border-color:#e0e9f4 !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.75) !important; }
+        .nav-tile.active .tab-icon-box { background:linear-gradient(145deg,#dce8f6,#e1efed) !important; color:#6486b0 !important; box-shadow:none !important; }
+        .nav-tile.active .nav-label { color:#496787 !important; }
+        .nav-tile:focus-visible { outline:2px solid #aec3dc !important; outline-offset:-2px !important; }
+
+        /* Soft pastel cards and readable action surfaces. */
+        #app-content .bg-white { background:#fff !important; box-shadow:0 5px 18px rgba(76,98,125,.045) !important; }
+        #app-content .border-slate-200, #app-content .bg-white.border { border-color:#e5ebf2 !important; }
+        #app-content .rounded-3xl { border-radius:21px !important; }
+        #app-content .rounded-2xl { border-radius:16px !important; }
+        #app-content [onclick]:active { transform:scale(.988); }
+        .dashboard-hero {
+            color:#344b65 !important;
+            background:linear-gradient(132deg,#e5eef9 0%,#edf2fa 55%,#e7f3f0 100%) !important;
+            border:1px solid #e0e9f1 !important;
+            box-shadow:0 8px 22px rgba(89,116,149,.07) !important;
+        }
+        .dashboard-hero:after { background:rgba(151,190,190,.14) !important; }
+        .dashboard-hero h3 { color:#344b65 !important; }
+        .dashboard-hero .text-cyan-200 { color:#829eb9 !important; }
+        .dashboard-hero .text-white { color:#354c66 !important; }
+        .dashboard-hero .text-slate-300 { color:#8293a8 !important; }
+        .dashboard-stat { background:rgba(255,255,255,.62) !important; border:1px solid rgba(255,255,255,.9) !important; }
+        .dashboard-stat b { color:#496684 !important; }
+        .dashboard-stat span { color:#8798aa !important; }
+        .dashboard-action-card {
+            min-height:78px !important; background:linear-gradient(145deg,#fff,#f8fafc) !important;
+            border-color:#e6ecf3 !important; box-shadow:0 4px 13px rgba(78,99,127,.04) !important;
+        }
+        .dashboard-action-card:hover { border-color:#cbd9e8 !important; box-shadow:0 8px 19px rgba(91,121,155,.08) !important; }
+        .dashboard-action-card h3 { color:#40546d !important; }
+        .dashboard-action-card p { color:#8796a8 !important; }
+        .section-kicker { color:#8291a4 !important; }
+        .section-kicker:after { background:#e4eaf1 !important; }
+        .settings-school-card { background:linear-gradient(135deg,#eaf1fa,#edf5f4) !important; border:1px solid #e1eaf1 !important; color:#425a74 !important; }
+        .settings-school-card .text-white { color:#405873 !important; }
+        .settings-school-card .text-slate-300 { color:#8295a9 !important; }
+        .settings-school-card .text-amber-400\/90 { color:#b99d6b !important; }
+        .settings-school-card .bg-emerald-500\/20 { background:#e1f0e7 !important; color:#65947a !important; border-color:#d6e9dd !important; }
+        .settings-action-list {
+            display:block !important; padding:7px 13px !important; gap:0 !important;
+            background:#fff !important; border:1px solid #e6ecf2 !important;
+            border-radius:20px !important; box-shadow:0 5px 17px rgba(76,98,125,.045) !important;
+        }
+        .settings-action-list > div[onclick] {
+            background:transparent !important; border:0 !important; border-bottom:1px solid #edf1f5 !important;
+            border-radius:0 !important; padding:13px 4px !important; box-shadow:none !important;
+        }
+        .settings-action-list > div[onclick]:last-child { border-bottom:0 !important; }
+        .settings-action-list > div[onclick]:hover { background:#f8fafc !important; box-shadow:none !important; }
+        .settings-action-list h4 { color:#455a72 !important; }
+        .settings-action-list p { color:#91a0b1 !important; }
+
+        /* 2-column sub-tabs shown as interactive cards; content changes on tap. */
+        .behavior-subnav { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; }
+        .behavior-subnav-card {
+            min-height:78px !important; display:grid !important; grid-template-columns:38px 1fr 15px !important;
+            align-items:center !important; gap:8px !important; padding:11px !important;
+            text-align:right !important; border:1px solid #e5ebf2 !important; border-radius:17px !important;
+            background:linear-gradient(145deg,#fff,#f8fafc) !important; color:#647990 !important;
+            box-shadow:0 4px 13px rgba(76,98,125,.045) !important;
+        }
+        .behavior-subnav-card .behavior-subnav-icon {
+            width:38px; height:38px; display:flex; align-items:center; justify-content:center;
+            border-radius:13px; background:#edf3f9; color:#82a0bd; font-size:15px;
+        }
+        .behavior-subnav-card .behavior-subnav-label { font-size:10px; font-weight:900; color:#62778f; }
+        .behavior-subnav-card .behavior-subnav-arrow { font-size:9px; color:#b4c0ce; }
+        .behavior-subnav-card.is-active { border-color:#cbdbea !important; background:linear-gradient(145deg,#eff5fb,#edf6f4) !important; box-shadow:0 6px 15px rgba(83,116,151,.07) !important; }
+        .behavior-subnav-card.is-active .behavior-subnav-icon { background:#dfeaf5; color:#6789b1; }
+        .behavior-subnav-card.is-active .behavior-subnav-label { color:#456786; }
+
+        /* Reports: category cards and a tidy two-column gallery of report choices. */
+        .reports-category-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
+        .report-category-card {
+            min-height:66px !important; display:flex !important; flex-direction:column !important;
+            align-items:center !important; justify-content:center !important; gap:5px !important;
+            padding:9px 5px !important; border:1px solid #e5ebf2 !important; border-radius:16px !important;
+            background:#fff !important; color:#8595a8 !important; box-shadow:0 3px 11px rgba(76,98,125,.04) !important;
+            font-size:9px !important; font-weight:900 !important;
+        }
+        .report-category-card i { font-size:15px !important; color:#91a9c2 !important; }
+        .report-category-card.is-active { background:linear-gradient(145deg,#edf4fb,#edf6f3) !important; border-color:#cbdce9 !important; color:#4b6a88 !important; box-shadow:0 5px 14px rgba(83,116,151,.07) !important; }
+        .report-category-card.is-active i { color:#6f91b4 !important; }
+        #rep-section-students, #rep-section-attendance, #rep-section-grades {
+            display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px !important; align-items:stretch;
+        }
+        #rep-section-students.hidden, #rep-section-attendance.hidden, #rep-section-grades.hidden { display:none !important; }
+        #rep-section-students > div:first-child, #rep-section-attendance > div:first-child, #rep-section-grades > div:first-child { grid-column:1 / -1; margin-bottom:0 !important; }
+        .report-option-card {
+            min-height:106px; display:flex !important; flex-direction:column !important;
+            align-items:stretch !important; justify-content:space-between !important; gap:9px !important;
+            padding:12px !important; border:1px solid #e6ecf2 !important; border-radius:17px !important;
+            background:linear-gradient(145deg,#fff,#fafbfd) !important; box-shadow:0 4px 13px rgba(76,98,125,.04) !important;
+        }
+        .report-option-card > div:first-child { display:flex !important; flex-direction:column !important; align-items:flex-start !important; gap:8px !important; }
+        .report-option-card > div:first-child > div:first-child { width:34px !important; height:34px !important; border-radius:11px !important; }
+        .report-option-card h4 { font-size:10px !important; line-height:1.5 !important; color:#536a83 !important; }
+        .report-option-card p { font-size:8px !important; line-height:1.55 !important; color:#94a1b1 !important; }
+        .report-option-card > i:last-child { display:none !important; }
+        .report-option-card:active { background:#f0f5fa !important; }
+
+        /* Lighter selection controls, modal surface and scroll treatment. */
+        #app-content input:not([type=checkbox]):not([type=radio]), #app-content select, #app-content textarea,
+        #modal-body input:not([type=checkbox]):not([type=radio]), #modal-body select, #modal-body textarea {
+            background:#fbfcfe; border-color:#e2e9f0; color:#4d6179;
+        }
+        #action-modal { background:rgba(72,91,116,.35) !important; }
+        #modal-box { border-color:#e3eaf1 !important; box-shadow:0 24px 65px rgba(65,84,110,.2) !important; }
+        #toast { background:rgba(54,72,94,.96) !important; }
+        #app-content .bg-slate-900 { background-color:#6687ad !important; }
+        #app-content .text-slate-900 { color:#506985 !important; }
+        #app-content .text-slate-800 { color:#53677f !important; }
+        #app-content .text-slate-700 { color:#687d94 !important; }
+        #app-content .text-slate-500, #app-content .text-slate-400 { color:#8e9daf !important; }
+        #app-content .bg-slate-50 { background-color:#f6f8fb !important; }
+        #app-content .bg-slate-100 { background-color:#eef2f7 !important; }
+        #app-content .border-slate-100 { border-color:#edf1f5 !important; }
+        #app-content .bg-indigo-50 { background-color:#eef3fb !important; }
+        #app-content .text-indigo-600, #app-content .text-indigo-700 { color:#7896bb !important; }
+        #app-content .bg-amber-50 { background-color:#f8f4e9 !important; }
+        #app-content .text-amber-600, #app-content .text-amber-700 { color:#b69a65 !important; }
+        #app-content .bg-emerald-50 { background-color:#edf5ef !important; }
+        #app-content .text-emerald-600, #app-content .text-emerald-700 { color:#739a80 !important; }
+        #app-content .bg-sky-50 { background-color:#edf5f8 !important; }
+        #app-content .text-sky-600, #app-content .text-sky-700 { color:#739db2 !important; }
+        #app-content .bg-rose-50 { background-color:#faf0f0 !important; }
+        #app-content .text-rose-600, #app-content .text-rose-700 { color:#b98181 !important; }
+        #app-content .bg-violet-50 { background-color:#f3f0f8 !important; }
+        #app-content .text-violet-600, #app-content .text-violet-700 { color:#9181ae !important; }
+        @media (max-width:380px) {
+            .bottom-dock { gap:1px !important; padding-left:3px !important; padding-right:3px !important; }
+            .nav-tile { padding-left:0 !important; padding-right:0 !important; }
+            .nav-tile .tab-icon-box { width:24px !important; height:24px !important; flex-basis:24px !important; }
+            .nav-tile .nav-label { font-size:7px !important; }
+            .behavior-subnav-card { grid-template-columns:32px 1fr 12px !important; padding:9px !important; }
+            .behavior-subnav-card .behavior-subnav-icon { width:32px; height:32px; }
+        }
+        @media print {
+            .bottom-dock { display:none !important; }
+            #app-content { padding-bottom:0 !important; }
+        }
+
+
+
+        /* ===== Glass navigation + 2-column student/settings action cards ===== */
+        .bottom-dock {
+            position:absolute !important;
+            isolation:isolate !important;
+            display:grid !important;
+            grid-template-columns:repeat(8,minmax(0,1fr)) !important;
+            grid-template-rows:1fr !important;
+            align-items:center !important;
+            gap:3px !important;
+            height:80px !important;
+            padding:8px 7px calc(8px + env(safe-area-inset-bottom)) !important;
+            overflow:hidden !important;
+            border:1px solid rgba(255,255,255,.76) !important;
+            border-bottom:0 !important;
+            border-radius:23px 23px 0 0 !important;
+            background:linear-gradient(135deg,rgba(255,255,255,.64),rgba(232,241,250,.47)) !important;
+            box-shadow:0 -12px 34px rgba(74,100,132,.13), inset 0 1px 0 rgba(255,255,255,.88) !important;
+            -webkit-backdrop-filter:blur(28px) saturate(165%) !important;
+            backdrop-filter:blur(28px) saturate(165%) !important;
+        }
+        .bottom-dock::before {
+            content:"";
+            position:absolute;
+            z-index:-1;
+            inset:5px 6px 7px;
+            border:1px solid rgba(255,255,255,.62);
+            border-radius:18px;
+            background:linear-gradient(110deg,rgba(255,255,255,.34),rgba(244,249,255,.20) 48%,rgba(218,235,241,.23));
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.72), inset 0 -5px 15px rgba(255,255,255,.12);
+            pointer-events:none;
+        }
+        .nav-tile {
+            position:relative !important;
+            z-index:1 !important;
+            min-width:0 !important;
+            width:100% !important;
+            height:62px !important;
+            padding:4px 1px !important;
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:center !important;
+            justify-content:center !important;
+            gap:4px !important;
+            border:1px solid transparent !important;
+            border-radius:15px !important;
+            background:transparent !important;
+            box-shadow:none !important;
+            transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease !important;
+        }
+        .nav-tile .tab-icon-box {
+            flex:0 0 28px !important;
+            width:28px !important;
+            height:28px !important;
+            border:1px solid rgba(255,255,255,.68) !important;
+            border-radius:10px !important;
+            background:rgba(255,255,255,.58) !important;
+            color:#8299b3 !important;
+            box-shadow:0 3px 9px rgba(82,108,139,.055),inset 0 1px 0 rgba(255,255,255,.8) !important;
+            font-size:11px !important;
+        }
+        .nav-tile .nav-label {
+            display:block !important;
+            width:100% !important;
+            max-width:100% !important;
+            overflow:hidden !important;
+            text-overflow:ellipsis !important;
+            white-space:nowrap !important;
+            text-align:center !important;
+            font-size:7.5px !important;
+            line-height:1.25 !important;
+            font-weight:800 !important;
+            color:#8292a7 !important;
+        }
+        .nav-tile.active {
+            border-color:rgba(255,255,255,.9) !important;
+            background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(221,235,246,.72)) !important;
+            box-shadow:0 5px 15px rgba(79,108,145,.11),inset 0 1px 0 rgba(255,255,255,.95) !important;
+        }
+        .nav-tile.active .tab-icon-box {
+            background:linear-gradient(145deg,#e1edf8,#e4f1ed) !important;
+            border-color:rgba(255,255,255,.95) !important;
+            color:#6689ae !important;
+            box-shadow:0 4px 10px rgba(85,120,157,.10) !important;
+        }
+        .nav-tile.active .nav-label { color:#4e6f91 !important; }
+        .nav-tile:focus-visible { outline:2px solid #a9c4df !important; outline-offset:-2px !important; }
+
+        /* Student services: two cards per row; tapping a card opens its original action/modal. */
+        .student-actions-grid {
+            display:grid !important;
+            grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+            gap:10px !important;
+            align-items:stretch !important;
+        }
+        .student-actions-grid .dashboard-action-card {
+            position:relative !important;
+            min-width:0 !important;
+            min-height:139px !important;
+            padding:13px 11px !important;
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:stretch !important;
+            justify-content:flex-start !important;
+            gap:10px !important;
+            border:1px solid #e4ebf3 !important;
+            border-radius:19px !important;
+            background:linear-gradient(150deg,#ffffff 0%,#f7fafc 100%) !important;
+            box-shadow:0 6px 17px rgba(76,101,132,.055),inset 0 1px 0 #fff !important;
+        }
+        .student-actions-grid .dashboard-action-card > div:first-child {
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:flex-start !important;
+            gap:9px !important;
+            min-width:0 !important;
+        }
+        .student-actions-grid .dashboard-action-card .action-icon {
+            width:38px !important;
+            height:38px !important;
+            flex:0 0 38px !important;
+            border-radius:13px !important;
+            font-size:15px !important;
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.8) !important;
+        }
+        .student-actions-grid .dashboard-action-card h3 {
+            font-size:10px !important;
+            line-height:1.6 !important;
+            white-space:normal !important;
+            overflow-wrap:anywhere !important;
+            margin:0 0 3px !important;
+            color:#455d76 !important;
+        }
+        .student-actions-grid .dashboard-action-card p {
+            font-size:8px !important;
+            line-height:1.55 !important;
+            display:-webkit-box !important;
+            -webkit-line-clamp:2 !important;
+            -webkit-box-orient:vertical !important;
+            overflow:hidden !important;
+            color:#8a9aad !important;
+        }
+        .student-actions-grid .dashboard-action-card > span:last-child {
+            position:absolute !important;
+            top:10px !important;
+            left:10px !important;
+            width:23px !important;
+            height:23px !important;
+            background:#f0f4f8 !important;
+            color:#9aacc0 !important;
+        }
+        .student-actions-grid .dashboard-action-card:active { transform:scale(.975) !important; }
+
+        /* Settings: use the same 2-column card language, while keeping destructive action distinct. */
+        .settings-action-grid {
+            display:grid !important;
+            grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+            gap:10px !important;
+            align-items:stretch !important;
+        }
+        .settings-action-grid > div[onclick] {
+            position:relative !important;
+            min-width:0 !important;
+            min-height:137px !important;
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:stretch !important;
+            justify-content:flex-start !important;
+            gap:9px !important;
+            padding:13px 11px !important;
+            border:1px solid #e5ebf2 !important;
+            border-radius:19px !important;
+            background:linear-gradient(150deg,#fff,#f7fafc) !important;
+            box-shadow:0 6px 17px rgba(76,101,132,.05),inset 0 1px 0 #fff !important;
+            cursor:pointer !important;
+        }
+        .settings-action-grid > div[onclick] > div:first-child {
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:flex-start !important;
+            gap:9px !important;
+            min-width:0 !important;
+        }
+        .settings-action-grid > div[onclick] > div:first-child > div:first-child {
+            width:38px !important;
+            height:38px !important;
+            border-radius:13px !important;
+            font-size:15px !important;
+        }
+        .settings-action-grid h4 { font-size:10px !important; line-height:1.55 !important; color:#4e647c !important; }
+        .settings-action-grid p { font-size:8px !important; line-height:1.5 !important; color:#8c9bad !important; }
+        .settings-action-grid > div[onclick] > i:last-child {
+            position:absolute !important;
+            top:12px !important;
+            left:12px !important;
+            color:#b0bdca !important;
+            font-size:9px !important;
+        }
+        .settings-action-grid > div[onclick]:hover { border-color:#cbdbea !important; box-shadow:0 9px 21px rgba(82,112,149,.09) !important; }
+        .settings-action-grid > div[onclick]:last-child { background:linear-gradient(150deg,#fffafa,#fbf5f5) !important; border-color:#f0e2e2 !important; }
+        .settings-action-grid > div[onclick]:last-child h4 { color:#a87575 !important; }
+        @media (max-width:350px) {
+            .student-actions-grid, .settings-action-grid { gap:7px !important; }
+            .student-actions-grid .dashboard-action-card, .settings-action-grid > div[onclick] { min-height:132px !important; padding:10px 9px !important; }
+            .student-actions-grid .dashboard-action-card h3, .settings-action-grid h4 { font-size:9px !important; }
+        }
+        @media print {
+            .bottom-dock { display:none !important; }
+            #app-content { padding-bottom:0 !important; }
+        }
+
+
+
+        /* ===== Minimal section heading with a soft watermark icon ===== */
+        #app-header {
+            position:relative !important;
+            flex:0 0 96px !important;
+            height:96px !important;
+            min-height:96px !important;
+            box-sizing:border-box !important;
+            padding:7px 18px 0 !important;
+            margin:0 !important;
+            overflow:visible !important;
+            color:#405873 !important;
+            background:transparent !important;
+            border:0 !important;
+            border-radius:0 !important;
+            box-shadow:none !important;
+        }
+        #app-header::before, #app-header::after { display:none !important; }
+        #app-header > .flex.justify-between.items-center,
+        #header-stats-bar { display:none !important; }
+        #app-header > .absolute {
+            position:absolute !important;
+            left:-13px !important;
+            top:-25px !important;
+            right:auto !important;
+            bottom:auto !important;
+            z-index:0 !important;
+            display:block !important;
+            opacity:.115 !important;
+            color:#829fbe !important;
+            font-size:1rem !important;
+            pointer-events:none !important;
+            transform:rotate(-12deg) !important;
+        }
+        #header-bg-icon {
+            color:#829fbe !important;
+            font-size:138px !important;
+            line-height:1 !important;
+        }
+        #app-header > div.mt-4.z-10.relative {
+            position:relative !important;
+            z-index:2 !important;
+            display:flex !important;
+            flex-direction:column !important;
+            justify-content:center !important;
+            align-items:stretch !important;
+            min-height:78px !important;
+            margin:0 !important;
+            padding:17px 2px 0 54px !important;
+            text-align:right !important;
+        }
+        #header-title {
+            display:block !important;
+            width:100% !important;
+            margin:0 !important;
+            color:#405873 !important;
+            font-size:18px !important;
+            line-height:1.45 !important;
+            font-weight:900 !important;
+            text-align:right !important;
+            letter-spacing:-.3px !important;
+        }
+        #header-subtitle {
+            display:block !important;
+            margin-top:2px !important;
+            color:#91a0b3 !important;
+            font-size:9px !important;
+            line-height:1.5 !important;
+            text-align:right !important;
+        }
+        #app-content {
+            padding-top:0 !important;
+            padding-bottom:94px !important;
+        }
+        .header-search-toggle {
+            position:absolute !important;
+            z-index:65 !important;
+            left:13px !important;
+            top:24px !important;
+            width:35px !important;
+            height:35px !important;
+            display:flex !important;
+            align-items:center !important;
+            justify-content:center !important;
+            border:1px solid rgba(213,224,237,.9) !important;
+            border-radius:12px !important;
+            color:#7892b1 !important;
+            background:rgba(255,255,255,.78) !important;
+            box-shadow:0 5px 15px rgba(87,112,143,.08), inset 0 1px 0 rgba(255,255,255,.9) !important;
+            backdrop-filter:blur(16px) !important;
+            -webkit-backdrop-filter:blur(16px) !important;
+        }
+        .header-search-toggle:active { transform:scale(.94); }
+        #app-header .global-search-wrap {
+            display:none !important;
+            position:absolute !important;
+            z-index:60 !important;
+            left:57px !important;
+            right:12px !important;
+            top:20px !important;
+            width:auto !important;
+            margin:0 !important;
+        }
+        #app-header.search-open .global-search-wrap { display:block !important; }
+        #app-header .global-search-box {
+            min-height:40px !important;
+            border-radius:14px !important;
+            background:rgba(255,255,255,.97) !important;
+            border:1px solid #dfe8f1 !important;
+            box-shadow:0 10px 25px rgba(72,96,127,.13) !important;
+            padding:7px 10px !important;
+        }
+        #app-header .global-search-box input { color:#405873 !important; font-size:10px !important; }
+        #app-header .global-search-box input::placeholder { color:#a1afbf !important; }
+        #app-header .global-search-box > i { color:#829fbe !important; }
+        #app-header .global-search-box > span { display:none !important; }
+        #app-header .global-search-results { top:calc(100% + 7px) !important; }
+        @media (max-width:380px) {
+            #app-header { flex-basis:90px !important; height:90px !important; min-height:90px !important; padding-left:14px !important; padding-right:14px !important; }
+            #app-header > div.mt-4.z-10.relative { min-height:74px !important; padding-left:46px !important; }
+            #header-bg-icon { font-size:124px !important; }
+            #header-title { font-size:16px !important; }
+            #header-subtitle { font-size:8px !important; }
+            .header-search-toggle { left:10px !important; top:23px !important; width:32px !important; height:32px !important; }
+            #app-header .global-search-wrap { left:49px !important; right:8px !important; top:19px !important; }
+        }
+        @media print {
+            #app-header, .header-search-toggle { display:none !important; }
+            #app-content { padding-top:0 !important; padding-bottom:0 !important; }
+        }
+
+</style>
 </head>
-<body class="flex items-center justify-center min-h-screen m-0 p-0 sm:py-6 bg-slate-950">
+<body class="app-stage flex items-center justify-center min-h-screen m-0 p-0">
+
+        <!-- شاشة التفعيل السحابي للبرنامج (تظهر فقط إذا لم يكن الجهاز مفعلاً أو انتهت الصلاحية) -->
+    <div id="license-gate-overlay" style="display:none; position:fixed; inset:0; z-index:99999; background:linear-gradient(145deg,#091124 0%,#162447 55%,#0f172a 100%); align-items:center; justify-content:center; padding:16px; font-family:'Cairo',sans-serif;" dir="rtl">
+        <div style="width:100%; max-width:410px; background:rgba(255,255,255,0.97); border-radius:28px; padding:26px 22px; box-shadow:0 28px 80px rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.2);">
+            <div style="text-align:center; margin-bottom:18px;">
+                <div style="width:64px; height:64px; margin:0 auto 12px; border-radius:20px; background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fbbf24; display:flex; align-items:center; justify-content:center; font-size:26px; box-shadow:0 12px 28px rgba(15,23,42,0.25);">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <span style="display:inline-block; font-size:10px; font-weight:900; background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:999px; margin-bottom:6px;">SMART TEACHER PRO · التفعيل السحابي</span>
+                <h2 style="font-size:18px; font-weight:900; color:#0f172a; margin:0;">تفعيل نسخة البرنامج</h2>
+                <p id="license-gate-desc" style="font-size:11px; color:#64748b; margin-top:5px; line-height:1.6;">أدخل رمز التفعيل الخاص بك لربط هذه النسخة بجهازك والعمل بدون حدود.</p>
+            </div>
+
+            <div id="license-status-alert" style="display:none; margin-bottom:12px; padding:10px 12px; border-radius:14px; font-size:11px; font-weight:700; line-height:1.6;"></div>
+
+            <div style="space-y:10px;">
+                <label style="display:block; font-size:11px; font-weight:800; color:#334155; margin-bottom:5px;">رمز الدخول / التفعيل:</label>
+                <input id="license-code-input" type="text" autocomplete="off" placeholder="مثال: ST-PRO-XXXX-XXXX" dir="ltr"
+                    onkeydown="if(event.key==='Enter') activateLicenseFromGate()"
+                    style="width:100%; box-sizing:border-box; padding:13px 14px; border-radius:16px; border:2px solid #cbd5e1; background:#f8fafc; font-size:15px; font-weight:900; text-align:center; letter-spacing:1.5px; color:#0f172a; outline:none; text-transform:uppercase;">
+
+                <div style="margin-top:10px; padding:9px 12px; border-radius:13px; background:#f1f5f9; display:flex; align-items:center; justify-content:space-between; font-size:10px; color:#475569;">
+                    <span><i class="fa-solid fa-microchip" style="margin-left:5px; color:#2563eb;"></i>معرّف الجهاز:</span>
+                    <strong id="gate-device-id-label" dir="ltr" style="font-family:monospace; color:#0f172a;">...</strong>
+                </div>
+
+                <button id="license-activate-btn" type="button" onclick="activateLicenseFromGate()"
+                    style="width:100%; margin-top:14px; padding:13px; border-radius:16px; border:0; background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fbbf24; font-size:13px; font-weight:900; cursor:pointer; box-shadow:0 10px 24px rgba(15,23,42,0.22); display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <i class="fa-solid fa-key"></i>
+                    <span>تفعيل والدخول إلى البرنامج</span>
+                </button>
+            </div>
+
+            <div style="margin-top:14px; padding-top:12px; border-top:1px solid #e2e8f0; text-align:center; font-size:10px; color:#64748b; line-height:1.6;">
+                <i class="fa-solid fa-database" style="color:#10b981; margin-left:4px;"></i>
+                بياناتك تُحفظ محلياً بالكامل على جهازك بسعة تتجاوز <strong>1 غيغابايت</strong>.
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط تثبيت التطبيق PWA (يظهر تلقائياً على جميع الأنظمة عند توفر التثبيت) -->
+    <div id="pwa-install-banner" style="display:none; position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:9990; width:calc(100% - 24px); max-width:410px; background:rgba(15,23,42,0.96); color:#fff; border:1px solid rgba(251,191,36,0.35); border-radius:18px; padding:10px 12px; box-shadow:0 16px 38px rgba(0,0,0,0.32); backdrop-filter:blur(12px);" dir="rtl">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                <div style="width:36px; height:36px; border-radius:12px; background:rgba(251,191,36,0.18); color:#fbbf24; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <div style="min-width:0;">
+                    <div style="font-size:11px; font-weight:900; color:#fff;">تثبيت البرنامج كتطبيق</div>
+                    <div id="pwa-install-hint" style="font-size:9px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">يعمل على ويندوز وأندرويد وآيفون بدون إنترنت</div>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                <button type="button" onclick="triggerPwaInstall()" style="background:#fbbf24; color:#0f172a; border:0; border-radius:11px; padding:6px 11px; font-size:10px; font-weight:900; cursor:pointer;">تثبيت</button>
+                <button type="button" onclick="dismissPwaBanner()" style="background:rgba(255,255,255,0.1); color:#cbd5e1; border:0; border-radius:9px; width:26px; height:26px; cursor:pointer;">✕</button>
+            </div>
+        </div>
+    </div>
 
     <!-- App Container -->
-    <div id="main-app-container" class="w-full sm:max-w-[430px] h-screen sm:h-[880px] bg-slate-50 sm:rounded-[44px] shadow-2xl flex flex-col justify-between relative overflow-hidden border-0 sm:border-[8px] sm:border-slate-800">
+    <div id="main-app-container" class="w-full sm:max-w-[430px] h-screen sm:h-[880px] bg-slate-50 sm:rounded-[40px] shadow-2xl flex flex-col justify-between relative overflow-hidden border-0 sm:border-[7px] sm:border-slate-800">
         
         <!-- Top Dynamic Header -->
-        <div id="app-header" class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white px-5 pt-8 pb-5 rounded-b-[32px] shadow-xl transition-all duration-300 relative overflow-hidden flex-shrink-0 border-b border-white/10">
+        <div id="app-header" class="app-header bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white px-5 pt-6 pb-4 rounded-b-[28px] shadow-xl transition-all duration-300 relative overflow-visible flex-shrink-0 border-b border-white/10">
             <div class="absolute -left-6 -bottom-8 opacity-10 text-9xl pointer-events-none transform -rotate-12">
                 <i id="header-bg-icon" class="fa-solid fa-graduation-cap"></i>
             </div>
@@ -218,7 +928,7 @@
                         <i id="header-main-icon" class="fa-solid fa-graduation-cap text-amber-400 text-lg"></i>
                     </div>
                     <div>
-                        <span class="text-[10px] font-bold tracking-wider uppercase text-amber-400/90 block">وزارة التربية</span>
+                        <span class="text-[9px] font-black tracking-wider uppercase text-amber-300/90 block">SMART TEACHER · PRO</span>
                         <h2 class="text-xs font-bold text-slate-200 truncate max-w-[160px]" id="school-header-title">مدرسة النموذجية</h2>
                     </div>
                 </div>
@@ -238,81 +948,74 @@
                     إدارة الطلبة والصفوف والتقارير المدرسية الشاملة
                 </p>
             </div>
+            <button type="button" id="header-search-toggle" class="header-search-toggle" onclick="toggleGlobalSearch()" aria-label="فتح البحث السريع" title="البحث السريع">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
 
-            <div id="header-stats-bar" class="mt-3 pt-3 border-t border-white/10 flex justify-between items-center text-[11px] text-slate-300">
+            <div id="header-stats-bar" class="header-stats mt-3 pt-3 border-t border-white/10 flex justify-between items-center text-[11px] text-slate-300">
                 <div class="flex items-center gap-1.5">
                     <i class="fa-solid fa-users text-amber-400 text-xs"></i>
-                    <span>إجمالي الطلبة: <strong id="stat-total-students" class="text-white font-bold">6</strong></span>
+                    <span>الطلبة <strong id="stat-total-students" class="text-white font-bold">6</strong></span>
                 </div>
                 <div class="flex items-center gap-1.5">
                     <i class="fa-solid fa-layer-group text-sky-400 text-xs"></i>
-                    <span>الصفوف والشعب: <strong id="stat-total-classes" class="text-white font-bold">4</strong></span>
+                    <span>الشعب <strong id="stat-total-classes" class="text-white font-bold">4</strong></span>
                 </div>
                 <div class="flex items-center gap-1.5">
                     <i class="fa-solid fa-book-open text-emerald-400 text-xs"></i>
-                    <span>المواد: <strong id="stat-total-subjects" class="text-white font-bold">3</strong></span>
+                    <span>المواد <strong id="stat-total-subjects" class="text-white font-bold">3</strong></span>
                 </div>
+            </div>
+            <div class="global-search-wrap mt-3 relative z-40">
+                <div class="global-search-box flex items-center gap-2 rounded-2xl px-3 py-2.5">
+                    <i class="fa-solid fa-magnifying-glass text-amber-300 text-xs"></i>
+                    <input id="global-student-search" type="search" autocomplete="off" oninput="searchStudentsGlobally(this.value)" onkeydown="if(event.key==='Escape'){this.value='';searchStudentsGlobally('')}" placeholder="بحث سريع عن طالب بالاسم..." class="min-w-0 flex-1 bg-transparent text-[11px] text-white placeholder:text-slate-400 outline-none">
+                    <span class="text-[9px] text-slate-400">بحث</span>
+                </div>
+                <div id="global-search-results" class="global-search-results hidden"></div>
             </div>
         </div>
 
         <!-- Scrollable Content Area -->
-        <div id="app-content" class="flex-1 overflow-y-auto px-4 py-4 custom-scroll pb-28">
+        <div id="app-content" class="flex-1 overflow-y-auto px-4 py-4 custom-scroll pb-32">
             <!-- Dynamic Content Injected Here -->
         </div>
 
-        <!-- Bottom Navigation Dock (7 Tabs) -->
-        <div class="bottom-dock fixed bottom-0 left-1/2 -translate-x-1/2 w-full sm:max-w-[414px] sm:rounded-b-[36px] bg-white/95 backdrop-blur-md border-t border-slate-200 px-0.5 py-2 flex justify-around items-center z-30 shadow-[0_-8px_25px_rgba(0,0,0,0.08)] flex-shrink-0">
-            <button onclick="switchTab(0)" id="tab-0" class="flex flex-col items-center flex-1 py-1 transition-all group">
-                <div class="tab-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center transition-all duration-300">
-                    <i class="fa-solid fa-gear text-xs sm:text-sm"></i>
-                </div>
-                <span class="text-[8px] sm:text-[9px] font-bold mt-0.5 truncate w-full text-center transition-colors">الإعدادات</span>
+        <!-- Single-row navigation dock: eight modules, compact touch targets -->
+        <nav class="bottom-dock" aria-label="التنقل الرئيسي">
+            <button type="button" onclick="switchTab(0)" id="tab-0" class="nav-tile" aria-label="الإعدادات">
+                <span class="tab-icon-box"><i class="fa-solid fa-sliders"></i></span>
+                <span class="nav-label">الإعدادات</span>
             </button>
-
-            <button onclick="switchTab(1)" id="tab-1" class="flex flex-col items-center flex-1 py-1 transition-all group">
-                <div class="tab-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center transition-all duration-300">
-                    <i class="fa-solid fa-graduation-cap text-xs sm:text-sm"></i>
-                </div>
-                <span class="text-[8px] sm:text-[9px] font-bold mt-0.5 truncate w-full text-center transition-colors">الطلبة</span>
+            <button type="button" onclick="switchTab(1)" id="tab-1" class="nav-tile" aria-label="الطلبة والصفوف">
+                <span class="tab-icon-box"><i class="fa-solid fa-user-graduate"></i></span>
+                <span class="nav-label">الطلبة</span>
             </button>
-
-            <button onclick="switchTab(2)" id="tab-2" class="flex flex-col items-center flex-1 py-1 transition-all group">
-                <div class="tab-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center transition-all duration-300">
-                    <i class="fa-solid fa-star text-xs sm:text-sm"></i>
-                </div>
-                <span class="text-[8px] sm:text-[9px] font-bold mt-0.5 truncate w-full text-center transition-colors">المتابعة</span>
+            <button type="button" onclick="switchTab(2)" id="tab-2" class="nav-tile" aria-label="السلوك والمتابعة">
+                <span class="tab-icon-box"><i class="fa-solid fa-ranking-star"></i></span>
+                <span class="nav-label">المتابعة</span>
             </button>
-
-            <button onclick="switchTab(3)" id="tab-3" class="flex flex-col items-center flex-1 py-1 transition-all group">
-                <div class="tab-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center transition-all duration-300">
-                    <i class="fa-solid fa-calendar-days text-xs sm:text-sm"></i>
-                </div>
-                <span class="text-[8px] sm:text-[9px] font-bold mt-0.5 truncate w-full text-center transition-colors">الجدول</span>
+            <button type="button" onclick="switchTab(3)" id="tab-3" class="nav-tile" aria-label="جدول الدروس">
+                <span class="tab-icon-box"><i class="fa-solid fa-calendar-days"></i></span>
+                <span class="nav-label">الجدول</span>
             </button>
-
-            <button onclick="switchTab(4)" id="tab-4" class="flex flex-col items-center flex-1 py-1 transition-all group">
-                <div class="tab-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center transition-all duration-300">
-                    <i class="fa-solid fa-user-check text-xs sm:text-sm"></i>
-                </div>
-                <span class="text-[8px] sm:text-[9px] font-bold mt-0.5 truncate w-full text-center transition-colors">الحضور</span>
+            <button type="button" onclick="switchTab(4)" id="tab-4" class="nav-tile" aria-label="الحضور والغياب">
+                <span class="tab-icon-box"><i class="fa-solid fa-user-check"></i></span>
+                <span class="nav-label">الحضور</span>
             </button>
-
-            <button onclick="switchTab(5)" id="tab-5" class="flex flex-col items-center flex-1 py-1 transition-all group">
-                <div class="tab-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center transition-all duration-300">
-                    <i class="fa-solid fa-award text-xs sm:text-sm"></i>
-                </div>
-                <span class="text-[8px] sm:text-[9px] font-bold mt-0.5 truncate w-full text-center transition-colors">الدرجات</span>
+            <button type="button" onclick="switchTab(5)" id="tab-5" class="nav-tile" aria-label="الدرجات">
+                <span class="tab-icon-box"><i class="fa-solid fa-award"></i></span>
+                <span class="nav-label">الدرجات</span>
             </button>
-
-            <button onclick="switchTab(6)" id="tab-6" class="flex flex-col items-center flex-1 py-1 transition-all group">
-                <div class="tab-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center transition-all duration-300"><i class="fa-solid fa-chart-pie text-xs sm:text-sm"></i></div>
-                <span class="text-[8px] sm:text-[9px] font-bold mt-0.5 truncate w-full text-center transition-colors">التقارير</span>
+            <button type="button" onclick="switchTab(6)" id="tab-6" class="nav-tile" aria-label="التقارير">
+                <span class="tab-icon-box"><i class="fa-solid fa-chart-pie"></i></span>
+                <span class="nav-label">التقارير</span>
             </button>
-            <button onclick="switchTab(7)" id="tab-7" class="flex flex-col items-center flex-1 py-1 transition-all group">
-                <div class="tab-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center transition-all duration-300"><i class="fa-solid fa-clipboard-check text-xs sm:text-sm"></i></div>
-                <span class="text-[8px] sm:text-[9px] font-bold mt-0.5 truncate w-full text-center transition-colors">درجة اليومي</span>
+            <button type="button" onclick="switchTab(7)" id="tab-7" class="nav-tile" aria-label="درجة اليومي">
+                <span class="tab-icon-box"><i class="fa-solid fa-clipboard-check"></i></span>
+                <span class="nav-label">اليومي</span>
             </button>
-        </div>
+        </nav>
     </div>
 
     <!-- Action Modal -->
@@ -985,13 +1688,95 @@
             return safeState;
         }
 
-        function persistLocalState() {
+        // --- محرك التخزين المحلي عالي السعة (IndexedDB بسعة تتجاوز 1 غيغابايت) + PWA + التفعيل السحابي Cloudflare ---
+        const CLOUDFLARE_WORKER_URL = "https://smart-teacher-license.YOUR-SUBDOMAIN.workers.dev";
+        const IDB_NAME = "SmartTeacherProDB_v1";
+        const IDB_STORE = "app_state_store";
+        const IDB_KEY = "sp_academic_primary_state";
+        let _idbSaveTimer = null;
+
+        function openLargeLocalDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) {
+                    reject(new Error("IndexedDB غير مدعوم"));
+                    return;
+                }
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = function(e) {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = function(e) { resolve(e.target.result); };
+                req.onerror = function(e) { reject(e.target.error || new Error("فشل فتح قاعدة البيانات")); };
+            });
+        }
+
+        async function saveToLargeLocalDB(snapshotObj) {
+            const db = await openLargeLocalDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE, "readwrite");
+                const store = tx.objectStore(IDB_STORE);
+                store.put(snapshotObj, IDB_KEY);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error || new Error("فشل الحفظ في IndexedDB"));
+            });
+        }
+
+        async function loadFromLargeLocalDB() {
+            const db = await openLargeLocalDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE, "readonly");
+                const store = tx.objectStore(IDB_STORE);
+                const req = store.get(IDB_KEY);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error || new Error("فشل القراءة من IndexedDB"));
+            });
+        }
+
+        async function requestPersistentStorageQuota() {
             try {
-                localStorage.setItem('sp_academic_local_data', JSON.stringify(getSafeStateSnapshot()));
-            } catch (storageError) {
-                console.warn('Local storage save error:', storageError);
-                showToast('تعذر الحفظ المحلي؛ صدّر نسخة احتياطية لتجنب فقدان البيانات', 'error');
-            }
+                if (navigator.storage && navigator.storage.persist) {
+                    await navigator.storage.persist();
+                }
+            } catch (_) {}
+        }
+
+        function persistLocalState() {
+            const snapshot = getSafeStateSnapshot();
+            const savedAt = new Date();
+            try { localStorage.setItem('sp_academic_last_saved_at', savedAt.toISOString()); } catch (_) {}
+
+            // حفظ سريع في localStorage إذا كان الحجم صغيراً كنسخة احتياطية فورية
+            try {
+                const serialized = JSON.stringify(snapshot);
+                if (serialized.length < 3500000) {
+                    localStorage.setItem('sp_academic_local_data', serialized);
+                } else {
+                    localStorage.removeItem('sp_academic_local_data');
+                }
+            } catch (_) {}
+
+            // الحفظ الأساسي في IndexedDB بسعة تتجاوز 1 غيغابايت
+            clearTimeout(_idbSaveTimer);
+            _idbSaveTimer = setTimeout(() => {
+                saveToLargeLocalDB(snapshot).then(() => {
+                    const badge = document.getElementById('local-status-badge');
+                    if (badge) {
+                        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>حفظ +1GB</span>';
+                        badge.title = 'آخر حفظ عالي السعة: ' + savedAt.toLocaleString('ar-IQ');
+                    }
+                }).catch((storageError) => {
+                    console.warn('IndexedDB save error:', storageError);
+                    const badge = document.getElementById('local-status-badge');
+                    if (badge) {
+                        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>تعذر الحفظ</span>';
+                        badge.title = 'تعذر الحفظ المحلي؛ أنشئ نسخة احتياطية';
+                    }
+                    showToast('تعذر الحفظ المحلي؛ صدّر نسخة احتياطية لتجنب فقدان البيانات', 'error');
+                });
+            }, 60);
         }
 
         function downloadLocalBackupJSON() {
@@ -1086,7 +1871,9 @@
                     { title: "تسجيل طالب جديد", desc: "إضافة طالب بالاسم الرباعي والصف والشعبة (مع ربط الدراسة تلقائياً)", icon: "fa-user-plus", colorBg: "bg-emerald-50 text-emerald-600 border-emerald-100", action: "add_student" },
                     { title: "الطلبة المسجلين في النظام", desc: "تعديل وحذف بيانات الطلبة المسجلين ومرحلتهم ودراستهم أبجدياً", icon: "fa-users-gear", colorBg: "bg-teal-50 text-teal-600 border-teal-100", action: "manage_registered_students" },
                     { title: "استيراد أسماء الطلبة", desc: "إدخال قائمة أسماء الطلبة بالجملة حسب الصف والشعبة والدراسة", icon: "fa-file-import", colorBg: "bg-sky-50 text-sky-600 border-sky-100", action: "import_students" },
-                    { title: "إضافة مادة دراسية", desc: "إضافة وتعديل وحذف سجل المواد الدراسية العام", icon: "fa-book-bookmark", colorBg: "bg-rose-50 text-rose-600 border-rose-100", action: "add_subject" }
+                    { title: "إضافة مادة دراسية", desc: "إضافة وتعديل وحذف سجل المواد الدراسية العام", icon: "fa-book-bookmark", colorBg: "bg-rose-50 text-rose-600 border-rose-100", action: "add_subject" },
+                    { title: "فحص جودة البيانات", desc: "اكتشاف التكرار والقيود غير المرتبطة والبيانات الناقصة قبل الطباعة", icon: "fa-shield-halved", colorBg: "bg-violet-50 text-violet-700 border-violet-100", action: "data_audit" },
+                    { title: "تصدير سجل الطلبة Excel/CSV", desc: "تنزيل قائمة الطلبة وبياناتهم في ملف يفتح في Excel", icon: "fa-file-csv", colorBg: "bg-cyan-50 text-cyan-700 border-cyan-100", action: "export_students_csv" }
                 ]
             },
             {
@@ -1133,7 +1920,88 @@
             }
         ];
 
+        function searchStudentsGlobally(query) {
+            const box = document.getElementById('global-search-results');
+            if (!box) return;
+            const clean = normalizeStudentSearchText(query || '');
+            if (!clean) { box.innerHTML = ''; box.classList.add('hidden'); return; }
+            const matches = sortStudentsAlphabetically((appState.students || []).filter(st => {
+                const haystack = normalizeStudentSearchText([st.name, st.class, st.section, st.studyType, st.subject].join(' '));
+                return haystack.includes(clean);
+            })).slice(0, 7);
+            box.innerHTML = matches.length ? matches.map(st => `
+                <button type="button" class="global-result-item" onclick="openGlobalStudentRecord('${String(st.id).replace(/[^\w-]/g, '')}')">
+                    <span class="flex items-center gap-2.5 min-w-0"><span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-graduate"></i></span><span class="min-w-0"><b class="block text-[11px] truncate">${escapeHtml(st.name)}</b><small class="block text-[9px] text-slate-500 mt-0.5">${escapeHtml(st.class)} · شعبة ${escapeHtml(st.section)} · ${escapeHtml(st.studyType || 'صباحي')}</small></span></span>
+                    <i class="fa-solid fa-arrow-up-left-from-circle text-slate-300 text-xs"></i>
+                </button>`).join('') : '<p class="p-3 text-center text-[10px] text-slate-500">لا توجد نتائج مطابقة</p>';
+            box.classList.remove('hidden');
+        }
+
+        function openGlobalStudentRecord(studentId) {
+            const student = (appState.students || []).find(st => String(st.id) === String(studentId));
+            const search = document.getElementById('global-student-search');
+            const results = document.getElementById('global-search-results');
+            if (!student) { showToast('تعذر العثور على سجل الطالب', 'error'); return; }
+            if (search) search.value = student.name;
+            if (results) results.classList.add('hidden');
+            switchTab(1);
+            triggerAction('manage_registered_students');
+            editStudentData(student.id);
+        }
+
+        function exportAllStudentsCSV() {
+            const rows = sortStudentsAlphabetically(appState.students || []);
+            const data = [['المعرف','اسم الطالب','الصف','الشعبة','نوع الدراسة','السنة الدراسية','المادة','رقم واتساب','رمز الدخول'],
+                ...rows.map(st => [st.id, st.name, st.class, st.section, st.studyType || 'صباحي', st.year || '', st.subject || '', st.whatsapp || '', st.loginCode || ''])];
+            downloadCsvFile(data, 'school_students_roster.csv');
+        }
+
+        function renderDataAudit(bodyEl) {
+            const students = appState.students || [];
+            const classes = appState.classes || [];
+            const seen = new Map();
+            const duplicates = [];
+            students.forEach(st => {
+                const key = [normalizeStudentSearchText(st.name).replace(/\s+/g, ' '), st.class, st.section, st.studyType || 'صباحي'].map(normalizeAcademicText).join('||');
+                if (seen.has(key)) duplicates.push({ name: st.name, className: st.class, section: st.section });
+                else seen.set(key, true);
+            });
+            const orphanStudents = students.filter(st => !classes.some(cls => normalizeAcademicText(cls.name) === normalizeAcademicText(st.class) && normalizeAcademicText(cls.section) === normalizeAcademicText(st.section) && normalizeAcademicText(cls.studyType || 'صباحي') === normalizeAcademicText(st.studyType || 'صباحي')));
+            const missingCodes = students.filter(st => !String(st.loginCode || '').trim()).length;
+            const missingNames = students.filter(st => !String(st.name || '').trim()).length;
+            const unlinkedSubjects = (appState.subjects || []).filter(sub => !classes.some(cls => normalizeAcademicText(cls.name) === normalizeAcademicText(sub.class) && normalizeAcademicText(cls.section) === normalizeAcademicText(sub.section) && normalizeAcademicText(cls.studyType || 'صباحي') === normalizeAcademicText(sub.studyType || 'صباحي'))).length;
+            const cards = [
+                ['التكرار المحتمل', duplicates.length, 'fa-copy', duplicates.length ? 'rose' : 'emerald'],
+                ['طلبة بلا شعبة مطابقة', orphanStudents.length, 'fa-users-slash', orphanStudents.length ? 'amber' : 'emerald'],
+                ['رموز دخول غير منشأة', missingCodes, 'fa-key', missingCodes ? 'amber' : 'emerald'],
+                ['مواد مرتبطة بصف غير موجود', unlinkedSubjects, 'fa-book', unlinkedSubjects ? 'amber' : 'emerald'],
+                ['سجلات بلا اسم', missingNames, 'fa-id-card', missingNames ? 'rose' : 'emerald']
+            ];
+            const palette = { rose:'bg-rose-50 text-rose-700 border-rose-100', amber:'bg-amber-50 text-amber-800 border-amber-100', emerald:'bg-emerald-50 text-emerald-700 border-emerald-100' };
+            bodyEl.innerHTML = `<div class="space-y-3">
+                <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-4"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-cyan-400/15 text-cyan-200 flex items-center justify-center text-lg"><i class="fa-solid fa-shield-halved"></i></span><div><h4 class="font-black text-sm">مراجعة جودة البيانات</h4><p class="text-[9px] text-slate-300 mt-1">فحص قراءة فقط — لن يتم تعديل أو حذف أي سجل</p></div></div><div class="mt-3 border-t border-white/10 pt-3 flex justify-between text-[10px]"><span class="text-slate-300">إجمالي الطلبة المفحوصين</span><b>${students.length}</b></div></div>
+                <div class="grid grid-cols-2 gap-2">${cards.map(c => `<div class="border rounded-2xl p-3 ${palette[c[3]]}"><div class="flex justify-between items-center"><i class="fa-solid ${c[2]}"></i><b class="text-xl">${c[1]}</b></div><p class="text-[9px] font-black mt-2">${c[0]}</p></div>`).join('')}</div>
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3"><h5 class="text-[11px] font-black text-slate-800 mb-2">تفاصيل التكرار المحتمل</h5>${duplicates.length ? `<div class="space-y-1">${duplicates.slice(0,12).map(d => `<p class="text-[10px] text-slate-600 border-b border-slate-200 pb-1">${escapeHtml(d.name)} — ${escapeHtml(d.className)} / ${escapeHtml(d.section)}</p>`).join('')}</div>` : '<p class="text-[10px] text-emerald-700">لا توجد أسماء مكررة ضمن الصف والشعبة ونوع الدراسة نفسها.</p>'}</div>
+                <div class="rounded-2xl bg-sky-50 border border-sky-100 p-3"><p class="text-[9px] leading-relaxed text-sky-900">هذه المراجعة تنبّه إلى مشكلات محتملة فقط. راجع السجلات قبل أي تعديل؛ فقد يكون تكرار الاسم أو وجود سجل قديم أمراً مقصوداً.</p></div>
+            </div>`;
+        }
+
+        function toggleGlobalSearch() {
+            const header = document.getElementById('app-header');
+            if (!header) return;
+            const opening = !header.classList.contains('search-open');
+            header.classList.toggle('search-open', opening);
+            const input = document.getElementById('global-student-search');
+            const results = document.getElementById('global-search-results');
+            if (opening && input) input.focus();
+            if (!opening && results) results.classList.add('hidden');
+        }
+
         function switchTab(index) {
+            const appHeader = document.getElementById('app-header');
+            if (appHeader) appHeader.classList.remove('search-open');
+            const globalResults = document.getElementById('global-search-results');
+            if (globalResults) globalResults.classList.add('hidden');
             activeTabIndex = index;
             const data = tabsData[index];
 
@@ -1154,18 +2022,8 @@
             for (let i = 0; i < 8; i++) {
                 const btn = document.getElementById(`tab-${i}`);
                 if (!btn) continue;
-                const iconBox = btn.querySelector('.tab-icon-box');
-                const label = btn.querySelector('span');
-
-                if (i === index) {
-                    btn.className = "flex flex-col items-center flex-1 py-1 transition-all group scale-105";
-                    if (iconBox) iconBox.className = "tab-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-slate-900 text-amber-400 shadow-md flex items-center justify-center transition-all duration-300";
-                    if (label) label.className = "text-[8px] sm:text-[9px] font-black mt-0.5 truncate w-full text-center text-slate-900";
-                } else {
-                    btn.className = "flex flex-col items-center flex-1 py-1 transition-all group opacity-70 hover:opacity-100";
-                    if (iconBox) iconBox.className = "tab-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-transparent text-slate-500 flex items-center justify-center transition-all duration-300 group-hover:bg-slate-100";
-                    if (label) label.className = "text-[8px] sm:text-[9px] font-bold mt-0.5 truncate w-full text-center text-slate-500";
-                }
+                btn.classList.toggle('active', i === index);
+                btn.setAttribute('aria-current', i === index ? 'page' : 'false');
             }
 
             renderContent();
@@ -1223,29 +2081,44 @@
             }
         }
 
-        // 1. Render Cards List Tab
+        // 1. Render the student-management dashboard as modern touch cards.
         function renderCardsTab(container, cards) {
-            let html = `<div class="grid grid-cols-1 gap-3.5">`;
-            cards.forEach(card => {
-                html += `
-                    <div onclick="triggerAction('${card.action}')" class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 hover:border-slate-300 hover:shadow-md transition-all cursor-pointer relative flex items-center justify-between group">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-12 rounded-2xl ${card.colorBg} border flex items-center justify-center text-lg shadow-xs group-hover:scale-105 transition-transform">
-                                <i class="fa-solid ${card.icon}"></i>
-                            </div>
-                            <div class="pr-1">
-                                <h3 class="font-black text-slate-800 text-xs mb-0.5 group-hover:text-slate-900">${card.title}</h3>
-                                <p class="text-slate-500 text-[10px] leading-relaxed font-medium line-clamp-1">${card.desc}</p>
-                            </div>
-                        </div>
-                        <div class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 group-hover:bg-slate-900 group-hover:text-amber-400 flex items-center justify-center transition-all text-xs">
-                            <i class="fa-solid fa-chevron-left"></i>
+            const today = new Date().toLocaleDateString('ar-IQ', { weekday: 'long', day: 'numeric', month: 'long' });
+            const studentCount = appState.students.length;
+            const classCount = appState.classes.length;
+            const subjectCount = getAllRegisteredSubjectNames().length;
+            const cardsHtml = (cards || []).map((card, index) => `
+                <div onclick="triggerAction('${card.action}')" class="dashboard-action-card group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="action-icon ${card.colorBg}"><i class="fa-solid ${card.icon}"></i></div>
+                        <div class="min-w-0">
+                            <h3>${card.title}</h3>
+                            <p>${card.desc}</p>
                         </div>
                     </div>
-                `;
-            });
-            html += `</div>`;
-            container.innerHTML = html;
+                    <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white"><i class="fa-solid fa-arrow-left text-[10px]"></i></span>
+                </div>
+            `).join('');
+            container.innerHTML = `
+                <div class="space-y-3.5">
+                    <section class="dashboard-hero">
+                        <div class="relative z-10 flex items-start justify-between gap-3">
+                            <div><span class="text-[9px] font-black text-cyan-200 tracking-wide">لوحة الإدارة السريعة</span><h3 class="text-base font-black mt-1">إدارة الصفوف والطلبة</h3><p class="text-[9px] text-slate-300 mt-1">${today} · ${escapeHtml(appState.schoolInfo.year || 'العام الدراسي')}</p></div>
+                            <span class="w-11 h-11 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center text-amber-300 text-lg"><i class="fa-solid fa-graduation-cap"></i></span>
+                        </div>
+                        <div class="relative z-10 grid grid-cols-3 gap-2 mt-4">
+                            <div class="dashboard-stat"><b class="block text-xl font-black">${studentCount}</b><span class="text-[9px] text-slate-300">طالب مسجل</span></div>
+                            <div class="dashboard-stat"><b class="block text-xl font-black">${classCount}</b><span class="text-[9px] text-slate-300">صف / شعبة</span></div>
+                            <div class="dashboard-stat"><b class="block text-xl font-black">${subjectCount}</b><span class="text-[9px] text-slate-300">مادة دراسية</span></div>
+                        </div>
+                    </section>
+                    <div class="section-kicker"><i class="fa-solid fa-bolt text-amber-500"></i><span>الخدمات والعمليات</span></div>
+                    <div class="student-actions-grid grid grid-cols-2 gap-2.5">${cardsHtml}</div>
+                    <div class="rounded-2xl border border-cyan-100 bg-cyan-50/80 p-3 flex items-start gap-2.5">
+                        <i class="fa-solid fa-lightbulb text-cyan-700 mt-0.5"></i>
+                        <p class="text-[9px] leading-relaxed text-cyan-950">نصيحة: استخدم البحث أعلى الشاشة للوصول إلى الطالب بسرعة، وصدّر نسخة احتياطية بانتظام لحماية سجلاتك.</p>
+                    </div>
+                </div>`;
         }
 
         // 2. Settings Tab Rendering
@@ -1255,7 +2128,7 @@
                 : `<div class="w-10 h-10 rounded-2xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-base border border-amber-400/30"><i class="fa-solid fa-school"></i></div>`;
             container.innerHTML = `
                 <div class="space-y-3.5">
-                    <div class="bg-gradient-to-r from-slate-900 to-indigo-950 rounded-3xl p-4 text-white shadow-md relative overflow-hidden">
+                    <div class="settings-school-card rounded-3xl p-4 shadow-sm relative overflow-hidden">
                         <div class="flex justify-between items-start mb-3">
                             ${logoPreview}
                             <span class="text-[9px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-bold border border-emerald-500/30">برنامج مدرسي ✓</span>
@@ -1264,7 +2137,7 @@
                         <p class="text-[11px] text-slate-300 mt-1 font-medium">المدرس: ${escapeHtml(appState.schoolInfo.teacher)}${appState.schoolInfo.subject ? ` (${escapeHtml(appState.schoolInfo.subject)})` : ''}</p>
                         <p class="text-[10px] text-amber-400/90 mt-1">العام الدراسي: ${escapeHtml(appState.schoolInfo.year || '')}</p>
                     </div>
-                    <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-200/80 space-y-2">
+                    <div class="settings-action-grid grid grid-cols-2 gap-2.5">
                         <div onclick="triggerAction('edit_school_info')" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-slate-50 cursor-pointer transition-colors">
                             <div class="flex items-center gap-3">
                                 <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm"><i class="fa-solid fa-pen-to-square"></i></div>
@@ -1295,6 +2168,16 @@
                             </div>
                             <i class="fa-solid fa-chevron-left text-xs text-indigo-300"></i>
                         </div>
+                        <div onclick="triggerPwaInstall()" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-sky-50 cursor-pointer transition-colors border border-sky-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-sm"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-xs text-slate-800">تثبيت البرنامج على الجهاز</h4>
+                                    <p class="text-[10px] text-slate-400">تثبيت المدرس الذكي كتطبيق PWA مستقل</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-left text-xs text-sky-300"></i>
+                        </div>
                         <div onclick="triggerAction('delete_all_data')" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-rose-50 cursor-pointer transition-colors border border-rose-100">
                             <div class="flex items-center gap-3">
                                 <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm"><i class="fa-solid fa-trash-can"></i></div>
@@ -1307,6 +2190,8 @@
                         </div>
                     </div>
                     <p class="text-[10px] leading-relaxed text-slate-500 px-1">يُحفظ العمل على هذا الجهاز مباشرة. نزّل نسخة احتياطية بانتظام لنقل البيانات إلى جهاز آخر أو استرجاعها لاحقاً.</p>
+                    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-3 flex items-start gap-2.5"><i class="fa-solid fa-shield-halved text-amber-700 mt-0.5"></i><p class="text-[9px] leading-relaxed text-amber-950">تنبيه حماية: هذه النسخة محلية ولا تتضمن بعدُ حسابات مستخدمين محمية أو تشفيراً للبيانات. لا تترك الملف مفتوحاً على جهاز مشترك، واحتفظ بالنسخ الاحتياطية في مكان آمن.</p></div>
+                    <div class="rounded-2xl border border-sky-100 bg-sky-50 p-3 flex items-start gap-2.5"><i class="fa-solid fa-cloud-arrow-down text-sky-700 mt-0.5"></i><p class="text-[9px] leading-relaxed text-sky-950">قد تحتاج الواجهة إلى اتصال إنترنت لتحميل الخطوط والأيقونات ومكتبة التنسيق من المصادر الخارجية. حفظ البيانات نفسه يتم محلياً في المتصفح.</p></div>
                 </div>`;
         }
 
@@ -1319,7 +2204,7 @@
                 ['homework', 'الواجبات', 'fa-book-open'],
                 ['activity', 'المشاركة', 'fa-person-running']
             ];
-            container.innerHTML = `<div class="space-y-3"><div class="grid grid-cols-4 gap-1.5">${tabs.map(([key,label,icon]) => `<button onclick="switchBehaviorSubTab('${key}')" class="rounded-xl border py-2.5 px-1 text-[9px] font-black ${activeBehaviorSubTab===key?'bg-slate-900 text-amber-400 border-slate-900':'bg-white text-slate-600 border-slate-200'}"><i class="fa-solid ${icon} block text-sm mb-1"></i>${label}</button>`).join('')}</div><div id="behavior-subtab-body"></div></div>`;
+            container.innerHTML = `<div class="space-y-3"><div class="grid grid-cols-2 gap-2 behavior-subnav">${tabs.map(([key,label,icon]) => `<button type="button" onclick="switchBehaviorSubTab('${key}')" aria-pressed="${activeBehaviorSubTab===key}" class="behavior-subnav-card ${activeBehaviorSubTab===key?'is-active':''}"><span class="behavior-subnav-icon"><i class="fa-solid ${icon}"></i></span><span class="behavior-subnav-label">${label}</span><i class="fa-solid fa-arrow-left behavior-subnav-arrow"></i></button>`).join('')}</div><div id="behavior-subtab-body"></div></div>`;
             renderBehaviorSubTab();
         }
 
@@ -1854,20 +2739,49 @@
             updateAttendanceSubjectOptions();
         }
 
+        function attendanceStatusForSession(session, studentId) {
+            if (!session || !session.records) return null;
+            const key = String(studentId);
+            return Object.prototype.hasOwnProperty.call(session.records, key) ? session.records[key] : null;
+        }
+
+        function removeSessionAbsenceLogs(student, session, sessionsSnapshot) {
+            if (!student || !session) return;
+            if (!Array.isArray(student.absenceLog)) student.absenceLog = [];
+            student.absenceLog = student.absenceLog.filter(log => String(log.sessionId || '') !== String(session.id));
+            const oldStatus = attendanceStatusForSession(session, student.id);
+            if (!['absent', 'excused'].includes(oldStatus)) return;
+            const sameDateAbsenceSessions = (sessionsSnapshot || []).filter(item => item.date === session.date && ['absent', 'excused'].includes(attendanceStatusForSession(item, student.id)));
+            // Legacy logs have no session ID. Remove one only when the source session is unambiguous.
+            if (sameDateAbsenceSessions.length === 1 && String(sameDateAbsenceSessions[0].id) === String(session.id)) {
+                const arabicStatus = oldStatus === 'absent' ? 'غائب' : 'مجاز';
+                const index = student.absenceLog.findIndex(log => !log.sessionId && log.date === session.date && log.status === arabicStatus);
+                if (index >= 0) student.absenceLog.splice(index, 1);
+            }
+        }
+
+        function refreshStudentAttendanceCounters(student) {
+            if (!student) return;
+            if (!Array.isArray(student.absenceLog)) student.absenceLog = [];
+            student.absenceCount = student.absenceLog.filter(log => log.status === 'غائب').length;
+            student.excusedCount = student.absenceLog.filter(log => log.status === 'مجاز').length;
+        }
+
         function deleteSavedSession(sessId) {
             if (!confirm("هل أنت متأكد من رغبتك في حذف جلسة الحضور هذه نهائياً؟")) return;
-            const sessToDelete = appState.savedSessions.find(s => s.id === sessId);
-            if (sessToDelete) {
-                appState.students.forEach(st => {
-                    if (st.absenceLog) {
-                        st.absenceLog = st.absenceLog.filter(log => log.date !== sessToDelete.date);
-                    }
-                });
-            }
-            appState.savedSessions = appState.savedSessions.filter(s => s.id !== sessId);
-            persistLocalState();
-            showToast("تم حذف جلسة الحضور بنجاح!");
-            renderContent();
+            const sessToDelete = appState.savedSessions.find(s => String(s.id) === String(sessId));
+            if (!sessToDelete) return;
+            const snapshot = JSON.parse(JSON.stringify(appState.savedSessions));
+            const session = snapshot.find(s => String(s.id) === String(sessId));
+            appState.students.forEach(st => {
+                const status = attendanceStatusForSession(session, st.id);
+                if (status == null) return;
+                removeSessionAbsenceLogs(st, session, snapshot);
+                if (status === 'present') st.attendanceCount = Math.max(0, (Number(st.attendanceCount) || 0) - 1);
+                refreshStudentAttendanceCounters(st);
+            });
+            appState.savedSessions = appState.savedSessions.filter(s => String(s.id) !== String(sessId));
+            persistLocalState(); showToast("تم حذف جلسة الحضور المحددة دون المساس بسجلات الأيام الأخرى"); renderContent();
         }
 
         function loadAttendanceList(editingSession = null) {
@@ -2027,80 +2941,48 @@
             const subjectVal = document.getElementById('att-subject-select').value;
             const topicVal = String(document.getElementById('att-topic-input')?.value || '').trim();
             const dateVal = document.getElementById('att-date-input').value;
-
-            if (!classVal || !dateVal) {
-                showToast("الرجاء اختيار الصف وتاريخ الدرس", "error");
-                return;
-            }
+            if (!classVal || !dateVal) { showToast("الرجاء اختيار الصف وتاريخ الدرس", "error"); return; }
             if (!topicVal) { showToast('اكتب اسم موضوع الدرس قبل حفظ الجلسة', 'error'); document.getElementById('att-topic-input')?.focus(); return; }
-
             const { name: className, section: sectionPart, studyType: studyPart } = parseClassSelection(classVal);
             const section = sectionPart || "أ";
             const studyType = studyPart || "صباحي";
             if (!subjectVal || !isAssignedSubjectToClass(subjectVal, className, section, studyType)) {
-                showToast("لا يمكن حفظ الحضور لمادة غير مرتبطة بهذه الصف والشعبة والدراسة", "error");
-                return;
+                showToast("لا يمكن حفظ الحضور لمادة غير مرتبطة بهذه الصف والشعبة والدراسة", "error"); return;
             }
             const dayText = getDayName(dateVal);
-
-            let cleanRecords = {};
-            Object.keys(currentAttendanceMap).forEach(k => {
-                cleanRecords[k] = currentAttendanceMap[k];
-            });
-
-            if (editingSessionId) {
-                let sess = appState.savedSessions.find(s => s.id === editingSessionId);
-                if (sess) {
-                    sess.date = dateVal;
-                    sess.className = className;
-                    sess.section = section;
-                    sess.studyType = studyType;
-                    sess.subject = subjectVal;
-                    sess.topic = topicVal;
-                    sess.records = cleanRecords;
-                }
-            } else {
-                let newSession = {
-                    id: Date.now(),
-                    date: dateVal,
-                    className: className,
-                    section: section,
-                    studyType: studyType,
-                    subject: subjectVal,
-                    topic: topicVal,
-                    records: cleanRecords
-                };
-                appState.savedSessions.unshift(newSession);
+            const cleanRecords = {};
+            Object.keys(currentAttendanceMap).forEach(k => { cleanRecords[String(k)] = currentAttendanceMap[k]; });
+            const sessionsSnapshot = JSON.parse(JSON.stringify(appState.savedSessions || []));
+            const previousSession = editingSessionId ? (sessionsSnapshot.find(s => String(s.id) === String(editingSessionId)) || null) : null;
+            const sessionId = previousSession ? previousSession.id : Date.now();
+            let session = previousSession ? appState.savedSessions.find(s => String(s.id) === String(editingSessionId)) : null;
+            if (!session) {
+                session = { id: sessionId, date: dateVal, className, section, studyType, subject: subjectVal, topic: topicVal, records: {} };
+                appState.savedSessions.unshift(session);
             }
+            session.date = dateVal; session.className = className; session.section = section;
+            session.studyType = studyType; session.subject = subjectVal; session.topic = topicVal; session.records = cleanRecords;
 
-            currentLoadedAttendanceStudents.forEach(st => {
-                let currentStudent = appState.students.find(s => s.id === st.id);
-                if (!currentStudent) return;
-
-                if (!currentStudent.absenceLog) currentStudent.absenceLog = [];
-                currentStudent.absenceLog = currentStudent.absenceLog.filter(log => log.date !== dateVal);
-
-                let stStatus = cleanRecords[st.id] || cleanRecords[String(st.id)] || 'present';
-
-                if (stStatus === 'absent') {
-                    currentStudent.absenceLog.push({ date: dateVal, day: dayText, status: "غائب" });
-                } else if (stStatus === 'excused') {
-                    currentStudent.absenceLog.push({ date: dateVal, day: dayText, status: "مجاز" });
+            const affectedIds = new Set([...Object.keys(previousSession?.records || {}), ...Object.keys(cleanRecords)]);
+            affectedIds.forEach(studentId => {
+                const student = appState.students.find(st => String(st.id) === String(studentId));
+                if (!student) return;
+                const oldStatus = previousSession ? attendanceStatusForSession(previousSession, student.id) : null;
+                const newStatus = Object.prototype.hasOwnProperty.call(cleanRecords, String(student.id)) ? cleanRecords[String(student.id)] : null;
+                if (previousSession) removeSessionAbsenceLogs(student, previousSession, sessionsSnapshot);
+                if (!Array.isArray(student.absenceLog)) student.absenceLog = [];
+                if (newStatus === 'absent') student.absenceLog.push({ sessionId: sessionId, date: dateVal, day: dayText, status: "غائب", class: className, section, studyType, subject: subjectVal });
+                else if (newStatus === 'excused') student.absenceLog.push({ sessionId: sessionId, date: dateVal, day: dayText, status: "مجاز", class: className, section, studyType, subject: subjectVal });
+                const wasPresent = oldStatus === 'present';
+                const isPresent = newStatus === 'present';
+                if (wasPresent !== isPresent) {
+                    const current = Number(student.attendanceCount) || 0;
+                    student.attendanceCount = Math.max(0, current + (isPresent ? 1 : -1));
                 }
-
-                let absCount = currentStudent.absenceLog.filter(l => l.status === 'غائب').length;
-                let excCount = currentStudent.absenceLog.filter(l => l.status === 'مجاز').length;
-                currentStudent.absenceCount = absCount;
-                currentStudent.excusedCount = excCount;
-                if (!currentStudent.attendanceCount) currentStudent.attendanceCount = 14;
-                if (stStatus === 'present' && !editingSessionId) {
-                    currentStudent.attendanceCount += 1;
-                }
+                refreshStudentAttendanceCounters(student);
             });
-
-            showToast("تم حفظ جلسة الحضور بنجاح وربطها مع التقارير!");
-            persistLocalState();
-            renderContent();
+            showToast("تم حفظ جلسة الحضور وربط سجلاتها بشكل مستقل بالتقارير");
+            persistLocalState(); renderContent();
         }
 
         function editSavedSession(sessId) {
@@ -2978,16 +3860,16 @@
         function renderReportsTab(container) {
             container.innerHTML = `
                 <div class="space-y-3.5">
-                    <div class="flex bg-slate-200/80 p-1 rounded-2xl text-[10px] font-black text-slate-600 gap-1">
-                        <button onclick="switchReportCategory('students')" id="rep-cat-btn-students" class="flex-1 py-2 rounded-xl transition-all bg-slate-900 text-amber-400 shadow-xs flex items-center justify-center gap-1">
+                    <div class="reports-category-grid grid grid-cols-2 gap-2">
+                        <button onclick="switchReportCategory('students')" id="rep-cat-btn-students" class="report-category-card is-active">
                             <i class="fa-solid fa-users"></i>
                             <span>تقارير الطلبة</span>
                         </button>
-                        <button onclick="switchReportCategory('attendance')" id="rep-cat-btn-attendance" class="flex-1 py-2 rounded-xl transition-all hover:bg-slate-300 text-slate-700 flex items-center justify-center gap-1">
+                        <button onclick="switchReportCategory('attendance')" id="rep-cat-btn-attendance" class="report-category-card">
                             <i class="fa-solid fa-clipboard-user"></i>
                             <span>تقارير الحضور</span>
                         </button>
-                        <button onclick="switchReportCategory('grades')" id="rep-cat-btn-grades" class="flex-1 py-2 rounded-xl transition-all hover:bg-slate-300 text-slate-700 flex items-center justify-center gap-1">
+                        <button onclick="switchReportCategory('grades')" id="rep-cat-btn-grades" class="report-category-card">
                             <i class="fa-solid fa-award"></i>
                             <span>تقارير الدرجات</span>
                         </button>
@@ -3004,7 +3886,6 @@
                         ${renderReportButton('all_students', 'قائمة جميع الطلبة', 'عرض وطباعة أسماء الطلبة حسب الصف والشعبة ونوع الدراسة المحددة', 'fa-users-line', 'bg-blue-50 text-blue-600')}
                         ${renderReportButton('students_by_section', 'قائمة طلبة حسب شعبة معينة', 'طباعة أسماء الطلاب حسب الصف والشعبة الأكاديمية والدراسة', 'fa-network-wired', 'bg-emerald-50 text-emerald-600')}
                         ${renderReportButton('students_by_year', 'قائمة حسب السنة الدراسية', 'قوائم وقيود الطلبة للعام الدراسي الحالي', 'fa-calendar-check', 'bg-rose-50 text-rose-600')}
-                        ${renderReportButton('student_codes', 'رموز الطلبة', 'طباعة أو تصدير أسماء الطلبة ورموز الدخول حسب الصف والشعبة والمادة', 'fa-key', 'bg-violet-50 text-violet-700')}
                     </div>
 
                     <div id="rep-section-attendance" class="space-y-2 hidden">
@@ -3041,7 +3922,7 @@
 
         function renderReportButton(key, title, desc, icon, colorClasses) {
             return `
-                <div onclick="generateReport('${key}')" class="bg-white rounded-2xl p-3 shadow-xs border border-slate-200/80 hover:border-slate-300 transition-all cursor-pointer flex items-center justify-between group">
+                <div onclick="generateReport('${key}')" class="report-option-card bg-white rounded-2xl p-3 shadow-xs border border-slate-200/80 hover:border-slate-300 transition-all cursor-pointer flex items-center justify-between group">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl ${colorClasses} border border-slate-100 flex items-center justify-center text-base group-hover:scale-105 transition-transform">
                             <i class="fa-solid ${icon}"></i>
@@ -3062,10 +3943,10 @@
                 const btn = document.getElementById(`rep-cat-btn-${c}`);
                 if (c === cat) {
                     sec.classList.remove('hidden');
-                    btn.className = "flex-1 py-2 rounded-xl transition-all bg-slate-900 text-amber-400 font-black shadow-xs flex items-center justify-center gap-1";
+                    btn.className = "report-category-card is-active";
                 } else {
                     sec.classList.add('hidden');
-                    btn.className = "flex-1 py-2 rounded-xl transition-all hover:bg-slate-300 text-slate-700 font-bold flex items-center justify-center gap-1";
+                    btn.className = "report-category-card";
                 }
             });
         }
@@ -4562,28 +5443,55 @@
             return total;
         }
 
+        function formatStorageSizeExtended(bytes) {
+            const n = Math.max(0, Number(bytes) || 0);
+            if (n >= 1024 * 1024 * 1024) return `${(n / (1024 * 1024 * 1024)).toLocaleString('ar-IQ', { maximumFractionDigits: 2 })} غيغابايت`;
+            return formatStorageSize(n);
+        }
+
         function renderDataUsageModal(bodyEl) {
             const snapshotText = JSON.stringify(getSafeStateSnapshot());
-            const localText = localStorage.getItem('sp_academic_local_data') || '';
-            const localSize = getStorageByteLength(localText || snapshotText);
             const stateSize = getStorageByteLength(snapshotText);
-            const totalLocalSize = getCurrentLocalStorageUsage();
+            const lic = getStoredLicenseData();
+            const planNames = { trial: 'تجريبي', monthly: 'شهري', yearly: 'سنوي', lifetime: 'دائم (مدى الحياة)' };
+            const licPlan = lic ? (planNames[lic.plan] || lic.plan || 'مفعّل') : 'غير مفعّل';
+            const licExpiry = lic ? (lic.plan === 'lifetime' || !lic.expiresAt ? 'غير محدود' : new Date(lic.expiresAt).toLocaleDateString('ar-IQ')) : '—';
+
             bodyEl.innerHTML = `<div class="space-y-3">
                 <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-4 relative overflow-hidden">
                     <div class="absolute -left-3 -bottom-5 text-7xl opacity-10"><i class="fa-solid fa-database"></i></div>
-                    <div class="relative flex items-center gap-3"><span class="w-12 h-12 rounded-2xl bg-amber-400/15 text-amber-300 flex items-center justify-center text-xl"><i class="fa-solid fa-chart-pie"></i></span><div><h3 class="font-black text-sm">بيانات التخزين المحلي</h3><p class="text-[10px] text-slate-300 mt-1">قياس حجم بيانات المنظومة المحفوظة على هذا الجهاز</p></div></div>
+                    <div class="relative flex items-center gap-3"><span class="w-12 h-12 rounded-2xl bg-amber-400/15 text-amber-300 flex items-center justify-center text-xl"><i class="fa-solid fa-chart-pie"></i></span><div><h3 class="font-black text-sm">التخزين عالي السعة وحالة الترخيص</h3><p class="text-[10px] text-slate-300 mt-1">محرك IndexedDB بسعة تتجاوز 1 غيغابايت على جهازك</p></div></div>
                 </div>
                 <div class="grid grid-cols-1 gap-2">
-                    <div class="rounded-2xl border border-sky-100 bg-sky-50 p-3"><span class="w-8 h-8 rounded-xl bg-white text-sky-700 flex items-center justify-center mb-2"><i class="fa-solid fa-hard-drive"></i></span><p class="text-[9px] text-sky-800 font-bold">بيانات النظام المحفوظة محلياً</p><strong id="data-usage-local" class="block text-xs text-slate-900 mt-1">${formatStorageSize(localSize)}</strong></div>
-                    <div class="rounded-2xl border border-emerald-100 bg-emerald-50 p-3"><span class="w-8 h-8 rounded-xl bg-white text-emerald-700 flex items-center justify-center mb-2"><i class="fa-solid fa-database"></i></span><p class="text-[9px] text-emerald-800 font-bold">حجم بيانات المنظومة الحالية بصيغة JSON</p><strong id="data-usage-state" class="block text-xs text-slate-900 mt-1">${formatStorageSize(stateSize)}</strong></div>
-                    <div class="rounded-2xl border border-amber-100 bg-amber-50 p-3"><span class="w-8 h-8 rounded-xl bg-white text-amber-700 flex items-center justify-center mb-2"><i class="fa-solid fa-boxes-stacked"></i></span><p class="text-[9px] text-amber-800 font-bold">إجمالي التخزين المحلي لهذا الموقع</p><strong id="data-usage-total-local" class="block text-xs text-slate-900 mt-1">${formatStorageSize(totalLocalSize)}</strong></div>
+                    <div class="rounded-2xl border border-sky-100 bg-sky-50 p-3"><span class="w-8 h-8 rounded-xl bg-white text-sky-700 flex items-center justify-center mb-2"><i class="fa-solid fa-hard-drive"></i></span><p class="text-[9px] text-sky-800 font-bold">السعة المتاحة للتخزين المحلي (IndexedDB)</p><strong id="data-usage-quota" class="block text-xs text-slate-900 mt-1">جاري الفحص... (أكثر من 1 غيغابايت)</strong></div>
+                    <div class="rounded-2xl border border-emerald-100 bg-emerald-50 p-3"><span class="w-8 h-8 rounded-xl bg-white text-emerald-700 flex items-center justify-center mb-2"><i class="fa-solid fa-database"></i></span><p class="text-[9px] text-emerald-800 font-bold">حجم بيانات المنظومة الحالية على جهازك</p><strong id="data-usage-state" class="block text-xs text-slate-900 mt-1">${formatStorageSizeExtended(stateSize)}</strong></div>
+                    <div class="rounded-2xl border border-amber-100 bg-amber-50 p-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[9px] text-amber-800 font-bold">حالة ترخيص النسخة (${licPlan})</p>
+                                <strong class="block text-xs text-slate-900 mt-1" dir="ltr">${lic ? escapeHtml(lic.code) : 'غير مفعّل'}</strong>
+                                <span class="text-[9px] text-slate-500">تاريخ الانتهاء: ${licExpiry}</span>
+                            </div>
+                            <button type="button" onclick="closeModal(); showLicenseGate('يمكنك تجديد أو تغيير رمز التفعيل أدناه.');" class="bg-slate-900 text-amber-400 px-3 py-2 rounded-xl text-[10px] font-black">تغيير الرمز</button>
+                        </div>
+                    </div>
                 </div>
-                <p class="text-[9px] leading-relaxed text-slate-500">تُحفظ البيانات في مساحة التخزين المحلية للمتصفح على هذا الجهاز. استخدم النسخة الاحتياطية لنقلها إلى جهاز آخر.</p>
+                <p class="text-[9px] leading-relaxed text-slate-500">تُحفظ جميع البيانات في قاعدة IndexedDB المحلية على جهازك فقط بسعة تتجاوز 1 غيغابايت، وتعمل بالكامل بدون إنترنت.</p>
             </div>`;
+
+            if (navigator.storage && navigator.storage.estimate) {
+                navigator.storage.estimate().then(est => {
+                    const el = document.getElementById('data-usage-quota');
+                    if (el && est.quota) {
+                        el.textContent = `${formatStorageSizeExtended(est.quota)} (المستخدم: ${formatStorageSizeExtended(est.usage || stateSize)})`;
+                    }
+                }).catch(() => {});
+            }
         }
 
         // --- Modals Engine ---
         function triggerAction(actionKey) {
+            if (actionKey === 'export_students_csv') { exportAllStudentsCSV(); return; }
             const modalSubmit = document.getElementById('modal-submit-btn');
             if (modalSubmit) modalSubmit.style.display = '';
             currentModalType = actionKey;
@@ -4597,7 +5505,12 @@
             box.classList.remove('scale-95');
             box.classList.add('scale-100');
 
-            if (actionKey === 'add_class') {
+            if (actionKey === 'data_audit') {
+                titleEl.innerText = 'فحص جودة البيانات';
+                iconEl.className = 'fa-solid fa-shield-halved';
+                if (modalSubmit) modalSubmit.style.display = 'none';
+                renderDataAudit(bodyEl);
+            } else if (actionKey === 'add_class') {
                 titleEl.innerText = "إدارة الصفوف والشعب الأكاديمية";
                 iconEl.className = "fa-solid fa-layer-group";
                 renderClassesManagement(bodyEl);
@@ -5047,42 +5960,43 @@
         }
 
         function renderRegisteredStudentsList(container) {
-            const sortedStudents = sortStudentsAlphabetically(appState.students);
+            const sortedStudents = sortStudentsAlphabetically(appState.students || []);
 
             const studentRows = sortedStudents.map((s, idx) => `
-                <div class="registered-student-card bg-slate-50 p-2.5 rounded-2xl border border-slate-200 mb-2 flex justify-between items-center" id="std-card-${s.id}" data-student-name="${String(s.name || '').replace(/&/g, '&amp;').replace(/\"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}">
-                    <div class="flex items-center gap-2">
-                        <span class="registered-student-index w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold flex items-center justify-center">${idx + 1}</span>
-                        <div>
-                            <h5 class="font-extrabold text-xs text-slate-800">${s.name}</h5>
-                            <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[10px] text-slate-500 font-medium">
-                                <span><i class="fa-solid fa-layer-group text-indigo-500"></i> ${escapeHtml(s.class)} (${escapeHtml(s.section)})</span>
-                                <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-1.5 py-0.2 rounded-md font-bold">${escapeHtml(s.studyType || 'صباحي')}</span>
-                                ${s.subject ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded-md font-bold"><i class="fa-solid fa-book-open ml-1"></i>${escapeHtml(s.subject)}</span>` : ''}
-                                ${s.whatsapp ? `<button type="button" onclick="openStudentWhatsApp('${String(s.whatsapp).replace(/'/g, '')}')" class="text-emerald-700 font-black hover:text-emerald-900"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(s.whatsapp)}</button>` : ''}
-                                <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                                    <span class="text-[9px] font-black text-violet-700 bg-violet-50 border border-violet-100 px-2 py-1 rounded-lg">رمز الدخول: <b dir="ltr">${escapeHtml(s.loginCode || '')}</b></span>
-                                    <button type="button" onclick="copyStudentCode('${String(s.id).replace(/'/g, '')}')" class="text-[9px] bg-sky-50 text-sky-700 border border-sky-100 px-2 py-1 rounded-lg font-black"><i class="fa-regular fa-copy ml-1"></i>نسخ</button>
-                                    <button type="button" onclick="resetStudentCode('${String(s.id).replace(/'/g, '')}')" class="text-[9px] bg-amber-50 text-amber-800 border border-amber-100 px-2 py-1 rounded-lg font-black"><i class="fa-solid fa-rotate ml-1"></i>إعادة تعيين</button>
+                <div class="registered-student-card bg-slate-50 p-2.5 rounded-2xl border border-slate-200 mb-2 flex flex-col gap-2" id="std-card-${s.id}" data-student-name="${escapeHtml(s.name || '')}">
+                    <div class="flex justify-between items-start gap-2">
+                        <div class="flex items-start gap-2 min-w-0 flex-1">
+                            <span class="registered-student-index w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                            <div class="min-w-0">
+                                <h5 class="font-extrabold text-xs text-slate-800">${escapeHtml(s.name || '')}</h5>
+                                <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[10px] text-slate-500 font-medium">
+                                    <span><i class="fa-solid fa-layer-group text-indigo-500"></i> ${escapeHtml(s.class || '')} (${escapeHtml(s.section || '')})</span>
+                                    <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-1.5 py-0.2 rounded-md font-bold">${escapeHtml(s.studyType || 'صباحي')}</span>
+                                    ${s.subject ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded-md font-bold"><i class="fa-solid fa-book-open ml-1"></i>${escapeHtml(s.subject)}</span>` : ''}
+                                    ${s.whatsapp ? `<button type="button" onclick="openRegisteredStudentWhatsApp(${Number(s.id)})" class="text-emerald-700 font-black hover:text-emerald-900"><i class="fa-brands fa-whatsapp"></i> فتح واتساب ولي الأمر</button>` : '<span class="text-slate-400">لم يُضف رقم ولي الأمر بعد</span>'}
                                 </div>
                             </div>
                         </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="editStudentData(${Number(s.id)})" class="bg-slate-900 text-amber-400 px-2.5 py-1 rounded-xl font-bold text-[10px] hover:bg-slate-800 transition-colors shadow-xs flex items-center gap-1">
+                                <i class="fa-solid fa-pen-to-square"></i><span>تعديل</span>
+                            </button>
+                            <button type="button" onclick="deleteStudentData(${Number(s.id)})" class="bg-rose-50 text-rose-600 border border-rose-200 px-2 py-1 rounded-xl font-bold text-[10px] hover:bg-rose-100 transition-colors flex items-center gap-1" aria-label="حذف الطالب">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <button onclick="editStudentData(${s.id})" class="bg-slate-900 text-amber-400 px-2.5 py-1 rounded-xl font-bold text-[10px] hover:bg-slate-800 transition-colors shadow-xs flex items-center gap-1">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                            <span>تعديل</span>
-                        </button>
-                        <button onclick="deleteStudentData(${s.id})" class="bg-rose-50 text-rose-600 border border-rose-200 px-2 py-1 rounded-xl font-bold text-[10px] hover:bg-rose-100 transition-colors flex items-center gap-1" aria-label="حذف الطالب">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
+                    <div class="flex flex-wrap items-center gap-1.5 pr-7">
+                        <label class="text-[9px] font-bold text-slate-500" for="registered-std-whatsapp-${s.id}"><i class="fa-brands fa-whatsapp text-emerald-600 ml-1"></i>واتساب ولي الأمر:</label>
+                        <input id="registered-std-whatsapp-${s.id}" type="tel" inputmode="tel" dir="ltr" value="${escapeHtml(s.whatsapp || '')}" placeholder="07701234567" class="min-w-0 flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-[10px] font-bold outline-none" aria-label="رقم واتساب ولي أمر ${escapeHtml(s.name || '')}">
+                        <button type="button" onclick="saveRegisteredStudentWhatsApp(${Number(s.id)})" class="bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-lg px-2.5 py-1.5 text-[9px] font-black"><i class="fa-solid fa-floppy-disk ml-1"></i>حفظ الرقم</button>
                     </div>
                 </div>
             `).join('');
 
             container.innerHTML = `
                 <div class="space-y-2">
-                    <p class="text-[10px] text-slate-500 font-bold mb-2">قائمة الطلبة المسجلين مرتبة أبجدياً، مع رمز دخول مستقل لكل طالب:</p>
+                    <p class="text-[10px] text-slate-500 font-bold mb-2">قائمة الطلبة المسجلين مرتبة أبجدياً. أضف رقم واتساب ولي الأمر لكل طالب واحفظه لفتح المحادثة مباشرةً.</p>
                     <div class="relative mb-2">
                         <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
                         <input id="registered-students-search" type="search" oninput="filterRegisteredStudentsList()" placeholder="ابحث عن اسم طالب..." autocomplete="off" class="w-full bg-slate-50 border border-slate-200 rounded-xl pr-8 pl-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-slate-900">
@@ -5094,6 +6008,40 @@
                     </div>
                 </div>
             `;
+        }
+
+        function saveRegisteredStudentWhatsApp(studentId) {
+            const student = (appState.students || []).find(st => String(st.id) === String(studentId));
+            const input = document.getElementById(`registered-std-whatsapp-${studentId}`);
+            if (!student || !input) return;
+            const phone = String(input.value || '').trim();
+            if (phone) {
+                const digits = phone.replace(/\D/g, '');
+                if (digits.length < 7 || digits.length > 15) {
+                    showToast('يرجى إدخال رقم واتساب صحيح لولي الأمر', 'error');
+                    input.focus();
+                    return;
+                }
+            }
+            student.whatsapp = phone;
+            persistLocalState();
+            const searchValue = document.getElementById('registered-students-search')?.value || '';
+            renderRegisteredStudentsList(document.getElementById('modal-body'));
+            const searchInput = document.getElementById('registered-students-search');
+            if (searchInput) {
+                searchInput.value = searchValue;
+                filterRegisteredStudentsList();
+            }
+            showToast(phone ? 'تم حفظ رقم واتساب ولي الأمر للطالب' : 'تم حذف رقم واتساب ولي الأمر');
+        }
+
+        function openRegisteredStudentWhatsApp(studentId) {
+            const student = (appState.students || []).find(st => String(st.id) === String(studentId));
+            if (!student || !student.whatsapp) {
+                showToast('لم تتم إضافة رقم واتساب لهذا الطالب بعد', 'error');
+                return;
+            }
+            openStudentWhatsApp(student.whatsapp);
         }
 
         function filterRegisteredStudentsList() {
@@ -5407,6 +6355,8 @@
                 const classVal = document.getElementById('inp-std-class').value;
                 if (!name.trim()) { showToast("الرجاء إدخال اسم الطالب", "error"); return; }
                 const [className, sectionPart, studyPart] = classVal.split(" - ");
+                const duplicateStudent = appState.students.some(st => normalizeStudentSearchText(st.name).replace(/\s+/g, ' ') === normalizeStudentSearchText(name).replace(/\s+/g, ' ') && normalizeAcademicText(st.class) === normalizeAcademicText(className) && normalizeAcademicText(st.section) === normalizeAcademicText(sectionPart || 'أ') && normalizeAcademicText(st.studyType || 'صباحي') === normalizeAcademicText(studyPart || 'صباحي'));
+                if (duplicateStudent) { showToast('هذا الطالب مسجل مسبقاً في الصف والشعبة ونوع الدراسة نفسها', 'error'); return; }
                 appState.students.push({ 
                     id: Date.now(), 
                     name: name.trim(), 
@@ -5427,6 +6377,7 @@
                     absenceLog: [],
                     behaviorLog: []
                 });
+                ensureStudentLoginCodes();
                 showToast("تم إضافة الطالب بنجاح");
             } else if (currentModalType === 'add_subject') {
                 // التوافق مع أي نموذج قديم: المواد تُسجّل في الكتالوج العام فقط.
@@ -5492,38 +6443,32 @@
         function executeBulkImport() {
             const text = document.getElementById('inp-bulk-names').value;
             const classVal = document.getElementById('import-std-class').value;
-
             if (!text.trim()) { showToast("الرجاء إدخال الأسماء أولاً", "error"); return; }
+            if (!classVal) { showToast('اختر الصف والشعبة قبل الاستيراد', 'error'); return; }
             const [className, sectionPart, studyPart] = classVal.split(" - ");
-
-            const lines = text.split('\n');
-            let added = 0;
-            lines.forEach(line => {
-                if (line.trim()) {
-                    appState.students.push({
-                        id: Date.now() + Math.random(),
-                        name: line.trim(),
-                        class: className,
-                        section: sectionPart || "أ",
-                        studyType: studyPart || "صباحي",
-                        year: appState.schoolInfo.year,
-                        behavior: "مميز",
-                        note: "مستورد",
-                        term1Month1: "", term1Month2: "", term1Month3: "",
-                        midyearMode: "direct", midyearDirect: "", midyearWritten: "", midyearOral: "", midyearMonth1: "", midyearMonth2: "",
-                        term2Month1: "", term2Month2: "", term2Month3: "", finalExam: "",
-                        attendanceCount: 0, absenceCount: 0, excusedCount: 0,
-                        absenceLog: [],
-                        behaviorLog: []
-                    });
-                    added++;
-                }
+            const section = sectionPart || 'أ';
+            const studyType = studyPart || 'صباحي';
+            const existing = new Set(appState.students.filter(st => normalizeAcademicText(st.class) === normalizeAcademicText(className) && normalizeAcademicText(st.section) === normalizeAcademicText(section) && normalizeAcademicText(st.studyType || 'صباحي') === normalizeAcademicText(studyType)).map(st => normalizeStudentSearchText(st.name).replace(/\s+/g, ' ')));
+            const batchSeen = new Set();
+            let added = 0, skipped = 0;
+            text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).forEach(name => {
+                const key = normalizeStudentSearchText(name).replace(/\s+/g, ' ');
+                if (!key || existing.has(key) || batchSeen.has(key)) { skipped++; return; }
+                batchSeen.add(key);
+                appState.students.push({
+                    id: Date.now() + Math.random(), name, class: className, section, studyType,
+                    year: appState.schoolInfo.year, behavior: "مميز", note: "مستورد",
+                    term1Month1: "", term1Month2: "", term1Month3: "", midyearMode: "direct",
+                    midyearDirect: "", midyearWritten: "", midyearOral: "", midyearMonth1: "", midyearMonth2: "",
+                    term2Month1: "", term2Month2: "", term2Month3: "", finalExam: "",
+                    attendanceCount: 0, absenceCount: 0, excusedCount: 0, absenceLog: [], behaviorLog: []
+                });
+                added++;
             });
+            ensureStudentLoginCodes();
             persistLocalState();
-            showToast(`تم استيراد ${added} طالباً بنجاح!`);
-            closeModal();
-            updateStatsBar();
-            renderContent();
+            showToast(`تم استيراد ${added} طالباً، وتجاوز ${skipped} اسماً مكرراً`);
+            closeModal(); updateStatsBar(); renderContent();
         }
 
         function deleteScheduleItem(itemId) {
@@ -6157,16 +7102,305 @@
             }, 2000);
         }
 
-        window.onload = function() {
+        // --- نظام PWA المدمج للتثبيت على جميع الأنظمة (Windows / Android / iOS / المتصفحات) ---
+        let deferredPwaPrompt = null;
+
+        function setupDynamicPWA() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><circle cx="256" cy="256" r="170" fill="none" stroke="#f59e0b" stroke-width="14" opacity="0.35"/><path d="M256 130L96 202l160 72 130-58.5V310h32V202L256 130zm-98 158v64c0 35 44 64 98 64s98-29 98-64v-64l-98 44-98-44z" fill="#fbbf24"/></svg>`;
+            const iconDataUrl = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgIcon)));
+
+            const appleLink = document.getElementById('pwa-apple-icon');
+            if (appleLink) appleLink.href = iconDataUrl;
+
+            const manifestObj = {
+                name: "منظومة المدرس الذكي Pro",
+                short_name: "المدرس الذكي",
+                description: "نظام إدارة الصفوف والطلبة والحضور والدرجات والتقارير",
+                start_url: "./",
+                scope: "./",
+                display: "standalone",
+                orientation: "portrait",
+                background_color: "#0f172a",
+                theme_color: "#0f172a",
+                dir: "rtl",
+                lang: "ar",
+                icons: [
+                    { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+
             try {
-                const cached = localStorage.getItem('sp_academic_local_data');
-                if (cached) {
-                    const parsed = JSON.parse(cached);
-                    if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.classes)) appState = parsed;
-                }
-            } catch (e) {
-                console.warn('Local storage cache read error:', e);
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('pwa-manifest-link');
+                if (manifestLink) manifestLink.href = manifestUrl;
+            } catch (_) {}
+
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .then(reg => {
+                        console.log('Smart Teacher PWA ServiceWorker registered:', reg.scope);
+                    })
+                    .catch(err => {
+                        console.warn('ServiceWorker registration failed:', err);
+                    });
             }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPwaPrompt = e;
+                if (!localStorage.getItem('sp_pwa_dismissed')) {
+                    const banner = document.getElementById('pwa-install-banner');
+                    if (banner) banner.style.display = 'block';
+                }
+            });
+
+            // إظهار تلميح التثبيت لأجهزة iPhone / iPad في Safari
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            if (isIOS && !isStandalone && !localStorage.getItem('sp_pwa_dismissed')) {
+                const banner = document.getElementById('pwa-install-banner');
+                const hint = document.getElementById('pwa-install-hint');
+                if (hint) hint.textContent = 'للآيفون: اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية"';
+                if (banner) banner.style.display = 'block';
+            }
+        }
+
+        function triggerPwaInstall() {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                showToast('البرنامج مثبت بالفعل على هذا الجهاز');
+                return;
+            }
+            if (deferredPwaPrompt) {
+                const installPrompt = deferredPwaPrompt;
+                deferredPwaPrompt = null;
+                installPrompt.prompt();
+                installPrompt.userChoice.then((choice) => {
+                    const banner = document.getElementById('pwa-install-banner');
+                    if (banner) banner.style.display = 'none';
+                    if (choice && choice.outcome === 'accepted') showToast('تم بدء تثبيت البرنامج على الجهاز');
+                }).catch(() => {
+                    showToast('تعذر إكمال التثبيت من المتصفح', 'error');
+                });
+            } else {
+                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+                const message = isIOS
+                    ? 'لتثبيت البرنامج على iPhone أو iPad:\n1. افتح الصفحة باستخدام Safari.\n2. اضغط زر المشاركة (⬆️).\n3. اختر «إضافة إلى الشاشة الرئيسية».\n\nملاحظة: يجب فتح البرنامج من رابط HTTPS.'
+                    : 'لتثبيت البرنامج على الجهاز:\n1. افتح قائمة المتصفح (⋮) في Chrome أو Edge.\n2. اختر «تثبيت التطبيق» أو «Install App».\n\nإذا لم يظهر خيار التثبيت، افتح البرنامج من رابط HTTPS وتأكد من توفر ملف sw.js بجانب ملف HTML.';
+                alert(message);
+            }
+        }
+
+        function dismissPwaBanner() {
+            try { localStorage.setItem('sp_pwa_dismissed', '1'); } catch (_) {}
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) banner.style.display = 'none';
+        }
+
+        // --- نظام التحقق من التفعيل السحابي عبر Cloudflare Worker ---
+        const LICENSE_STORAGE_KEY = 'sp_academic_license_v1';
+        const DEVICE_ID_KEY = 'sp_academic_device_id_v1';
+
+        function getOrCreateDeviceId() {
+            let devId = '';
+            try { devId = localStorage.getItem(DEVICE_ID_KEY) || ''; } catch (_) {}
+            if (!devId) {
+                const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+                const timePart = Date.now().toString(36).toUpperCase().slice(-4);
+                devId = `DEV-${timePart}-${rand}`;
+                try { localStorage.setItem(DEVICE_ID_KEY, devId); } catch (_) {}
+            }
+            return devId;
+        }
+
+        function getStoredLicenseData() {
+            try {
+                const raw = localStorage.getItem(LICENSE_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (_) { return null; }
+        }
+
+        function setStoredLicenseData(data) {
+            try { localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+        }
+
+        function showLicenseGate(message = '', isError = false) {
+            const gate = document.getElementById('license-gate-overlay');
+            const devLabel = document.getElementById('gate-device-id-label');
+            const alertBox = document.getElementById('license-status-alert');
+            if (devLabel) devLabel.textContent = getOrCreateDeviceId();
+            if (alertBox) {
+                if (message) {
+                    alertBox.style.display = 'block';
+                    alertBox.style.background = isError ? '#fef2f2' : '#eff6ff';
+                    alertBox.style.color = isError ? '#b91c1c' : '#1e40af';
+                    alertBox.style.border = isError ? '1px solid #fecaca' : '1px solid #bfdbfe';
+                    alertBox.textContent = message;
+                } else {
+                    alertBox.style.display = 'none';
+                }
+            }
+            if (gate) gate.style.display = 'flex';
+        }
+
+        function hideLicenseGate() {
+            const gate = document.getElementById('license-gate-overlay');
+            if (gate) gate.style.display = 'none';
+        }
+
+        async function verifyLicenseWithCloudflare(code, isBackgroundCheck = false) {
+            const cleanCode = String(code || '').trim().toUpperCase();
+            if (!cleanCode) return { valid: false, message: 'يرجى إدخال رمز التفعيل' };
+
+            const deviceId = getOrCreateDeviceId();
+            const workerBase = String(CLOUDFLARE_WORKER_URL || '').replace(/\/+$/, '');
+
+            // في حال عدم ربط رابط Cloudflare بعد
+            if (!workerBase || workerBase.includes('YOUR-SUBDOMAIN')) {
+                return { valid: false, networkError: true, message: 'لم يتم ضبط رابط Cloudflare Worker داخل الكود بعد.' };
+            }
+
+            try {
+                const res = await fetch(`${workerBase}/api/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: cleanCode, deviceId })
+                });
+                const data = await res.json();
+                if (data && data.valid) {
+                    setStoredLicenseData({
+                        code: cleanCode,
+                        deviceId,
+                        plan: data.plan || 'monthly',
+                        expiresAt: data.expiresAt || null,
+                        customerName: data.customerName || '',
+                        lastVerifiedAt: new Date().toISOString()
+                    });
+                    return { valid: true, data };
+                } else {
+                    if (isBackgroundCheck && data && (data.reason === 'expired' || data.reason === 'revoked' || data.reason === 'device_mismatch')) {
+                        localStorage.removeItem(LICENSE_STORAGE_KEY);
+                    }
+                    return { valid: false, message: (data && data.message) || 'رمز التفعيل غير صالح أو منتهي الصلاحية' };
+                }
+            } catch (err) {
+                return { valid: false, networkError: true, message: 'تعذر الاتصال بخادم التحقق السحابي، تأكد من اتصال الإنترنت.' };
+            }
+        }
+
+        async function activateLicenseFromGate() {
+            const input = document.getElementById('license-code-input');
+            const btn = document.getElementById('license-activate-btn');
+            const code = String(input ? input.value : '').trim().toUpperCase();
+            if (!code) {
+                showLicenseGate('يرجى كتابة رمز التفعيل أولاً.', true);
+                return;
+            }
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>جاري التحقق السحابي...</span>';
+            }
+            const result = await verifyLicenseWithCloudflare(code, false);
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-key"></i><span>تفعيل والدخول إلى البرنامج</span>';
+            }
+            if (result.valid) {
+                hideLicenseGate();
+                showToast('تم تفعيل البرنامج بنجاح على هذا الجهاز ✓');
+                renderContent();
+            } else {
+                showLicenseGate(result.message, true);
+            }
+        }
+
+        const LICENSE_REVERIFY_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000; // إعادة التحقق كل 7 أيام
+
+        function isLifetimeLicensePlan(plan) {
+            const normalizedPlan = String(plan || '').trim().toLowerCase();
+            return ['lifetime', 'permanent', 'forever'].includes(normalizedPlan) || normalizedPlan.includes('دائم') || normalizedPlan.includes('مدى الحياة');
+        }
+
+        async function checkAppLicenseOnStartup() {
+            const stored = getStoredLicenseData();
+            if (!stored || !stored.code) {
+                showLicenseGate();
+                return false;
+            }
+
+            // التفعيل الدائم لا يحتاج إلى إعادة تحقق دورية أو اتصال بالخادم بعد نجاح التفعيل الأول.
+            if (isLifetimeLicensePlan(stored.plan)) {
+                hideLicenseGate();
+                return true;
+            }
+
+            // 1. التحقق من انتهاء مدة الاشتراك الإجمالية محلياً (للباقات التجريبية / الشهرية / السنوية)
+            if (stored.expiresAt) {
+                const expTime = new Date(stored.expiresAt).getTime();
+                if (Number.isFinite(expTime) && Date.now() > expTime) {
+                    localStorage.removeItem(LICENSE_STORAGE_KEY);
+                    showLicenseGate('انتهت صلاحية اشتراكك. يرجى إدخال رمز تجديد جديد للمتابعة.', true);
+                    return false;
+                }
+            }
+
+            // 2. التحقق الدوري كل 7 أيام للسماح بالعمل بدون إنترنت بين عمليات التحقق
+            const lastVerifiedMs = stored.lastVerifiedAt ? new Date(stored.lastVerifiedAt).getTime() : 0;
+            const elapsedSinceLastVerify = Date.now() - lastVerifiedMs;
+
+            if (Number.isFinite(lastVerifiedMs) && lastVerifiedMs > 0 && elapsedSinceLastVerify < LICENSE_REVERIFY_INTERVAL_MS) {
+                // لم تمر 7 أيام بعد -> يعمل البرنامج أوفلاين بالكامل دون أي اتصال بالسيرفر
+                hideLicenseGate();
+                return true;
+            }
+
+            // 3. انقضت 7 أيام على آخر تحقق -> يجب التحقق من السيرفر الآن لتجديد فترة العمل للأيام السبعة القادمة
+            showLicenseGate('مضت 7 أيام على آخر تحقق. جاري التحقق من صلاحية الرمز سحابياً...', false);
+            const res = await verifyLicenseWithCloudflare(stored.code, true);
+            if (res.valid) {
+                hideLicenseGate();
+                showToast('تم تجديد التحقق الدوري بنجاح (صالح لمدة 7 أيام أوفلاين) ✓');
+                return true;
+            } else if (res.networkError) {
+                const codeInput = document.getElementById('license-code-input');
+                if (codeInput && !codeInput.value) codeInput.value = stored.code;
+                showLicenseGate('انقضت مدة الـ 7 أيام للعمل بدون إنترنت. يرجى الاتصال بالإنترنت والضغط على تفعيل لتجديد التحقق.', true);
+                return false;
+            } else {
+                const codeInput = document.getElementById('license-code-input');
+                if (codeInput && !codeInput.value) codeInput.value = stored.code;
+                showLicenseGate(res.message || 'تم إيقاف هذا الرمز أو انتهت صلاحيته. يرجى إدخال رمز صالح.', true);
+                return false;
+            }
+        }
+
+        window.onload = async function() {
+            setupDynamicPWA();
+            await requestPersistentStorageQuota();
+
+            let loadedFromIDB = null;
+            try {
+                loadedFromIDB = await loadFromLargeLocalDB();
+            } catch (e) {
+                console.warn('IndexedDB read fallback:', e);
+            }
+
+            if (loadedFromIDB && Array.isArray(loadedFromIDB.students) && Array.isArray(loadedFromIDB.classes)) {
+                appState = loadedFromIDB;
+            } else {
+                try {
+                    const cached = localStorage.getItem('sp_academic_local_data');
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+                        if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.classes)) appState = parsed;
+                    }
+                } catch (e) {
+                    console.warn('Local storage cache read error:', e);
+                }
+            }
+
             normalizeAppState();
             cleanupExpiredStudentMessages();
             activeRole = 'teacher';
@@ -6175,6 +7409,9 @@
             updateStatsBar();
             persistLocalState();
             switchTab(1);
+
+            await checkAppLicenseOnStartup();
+
             setInterval(() => {
                 const before = (appState.studentMessages || []).length;
                 cleanupExpiredStudentMessages();
