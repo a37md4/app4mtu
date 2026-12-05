@@ -9,8 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="المدرس الذكي">
-    <link rel="manifest" href="./manifest.json" id="pwa-manifest-link">
-    <link rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="manifest" id="pwa-manifest-link">
     <link rel="apple-touch-icon" id="pwa-apple-icon">
 
     <!-- Tailwind CSS CDN -->
@@ -1689,7 +1688,7 @@
         }
 
         // --- محرك التخزين المحلي عالي السعة (IndexedDB بسعة تتجاوز 1 غيغابايت) + PWA + التفعيل السحابي Cloudflare ---
-        const CLOUDFLARE_WORKER_URL = "https://smart-teacher-license.YOUR-SUBDOMAIN.workers.dev";
+        const CLOUDFLARE_WORKER_URL = "https://smart-teacher-license.a37md300.workers.dev";
         const IDB_NAME = "SmartTeacherProDB_v1";
         const IDB_STORE = "app_state_store";
         const IDB_KEY = "sp_academic_primary_state";
@@ -2168,15 +2167,15 @@
                             </div>
                             <i class="fa-solid fa-chevron-left text-xs text-indigo-300"></i>
                         </div>
-                        <div onclick="triggerPwaInstall()" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-sky-50 cursor-pointer transition-colors border border-sky-100">
+                        <div onclick="triggerAction('install_pwa_app')" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-amber-50 cursor-pointer transition-colors border border-amber-100">
                             <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-sm"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm"><i class="fa-solid fa-download"></i></div>
                                 <div>
-                                    <h4 class="font-bold text-xs text-slate-800">تثبيت البرنامج على الجهاز</h4>
-                                    <p class="text-[10px] text-slate-400">تثبيت المدرس الذكي كتطبيق PWA مستقل</p>
+                                    <h4 class="font-bold text-xs text-slate-800">تثبيت البرنامج</h4>
+                                    <p class="text-[10px] text-slate-400">تثبيت تلقائي على الجهاز حسب نوع النظام (PWA)</p>
                                 </div>
                             </div>
-                            <i class="fa-solid fa-chevron-left text-xs text-sky-300"></i>
+                            <i class="fa-solid fa-chevron-left text-xs text-amber-300"></i>
                         </div>
                         <div onclick="triggerAction('delete_all_data')" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-rose-50 cursor-pointer transition-colors border border-rose-100">
                             <div class="flex items-center gap-3">
@@ -5492,6 +5491,7 @@
         // --- Modals Engine ---
         function triggerAction(actionKey) {
             if (actionKey === 'export_students_csv') { exportAllStudentsCSV(); return; }
+            if (actionKey === 'install_pwa_app') { installPwaAutomaticallyFromSettings(); return; }
             const modalSubmit = document.getElementById('modal-submit-btn');
             if (modalSubmit) modalSubmit.style.display = '';
             currentModalType = actionKey;
@@ -5541,7 +5541,7 @@
                             <p class="text-[9px] text-slate-400 mt-1">تظهر هنا المواد المسجلة في النظام.</p>
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold text-slate-600 mb-1">رقم واتساب (اختياري):</label>
+                            <label class="block text-[10px] font-bold text-slate-600 mb-1">رقم واتساب ولي الأمر (اختياري):</label>
                             <input id="inp-std-whatsapp" type="tel" inputmode="tel" placeholder="مثال: 07701234567" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs outline-none focus:border-slate-900 font-bold" dir="ltr">
                             <p class="text-[9px] text-slate-400 mt-1">يظهر في قائمة الطلبة فقط ولا يُدرج في التقارير أو أوراق الطباعة.</p>
                         </div>
@@ -5948,6 +5948,20 @@
             window.open(`https://wa.me/${digits}`, '_blank', 'noopener,noreferrer');
         }
 
+        function setGuardianWhatsApp(studentId) {
+            const s = appState.students.find(st => String(st.id) === String(studentId));
+            if (!s) return;
+            const entered = prompt(`أدخل رقم واتساب ولي أمر الطالب (${s.name}):`, s.whatsapp || '');
+            if (entered === null) return;
+            s.whatsapp = String(entered || '').trim();
+            persistLocalState();
+            showToast(s.whatsapp ? 'تم حفظ رقم واتساب ولي الأمر بنجاح ✓' : 'تم مسح رقم واتساب ولي الأمر');
+            const body = document.getElementById('modal-body');
+            if (body && currentModalType === 'manage_registered_students') {
+                renderRegisteredStudentsList(body);
+            }
+        }
+
         function normalizeStudentSearchText(value) {
             return String(value || '')
                 .toLocaleLowerCase('ar')
@@ -5960,43 +5974,43 @@
         }
 
         function renderRegisteredStudentsList(container) {
-            const sortedStudents = sortStudentsAlphabetically(appState.students || []);
+            const sortedStudents = sortStudentsAlphabetically(appState.students);
 
             const studentRows = sortedStudents.map((s, idx) => `
-                <div class="registered-student-card bg-slate-50 p-2.5 rounded-2xl border border-slate-200 mb-2 flex flex-col gap-2" id="std-card-${s.id}" data-student-name="${escapeHtml(s.name || '')}">
-                    <div class="flex justify-between items-start gap-2">
-                        <div class="flex items-start gap-2 min-w-0 flex-1">
-                            <span class="registered-student-index w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-                            <div class="min-w-0">
-                                <h5 class="font-extrabold text-xs text-slate-800">${escapeHtml(s.name || '')}</h5>
-                                <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[10px] text-slate-500 font-medium">
-                                    <span><i class="fa-solid fa-layer-group text-indigo-500"></i> ${escapeHtml(s.class || '')} (${escapeHtml(s.section || '')})</span>
-                                    <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-1.5 py-0.2 rounded-md font-bold">${escapeHtml(s.studyType || 'صباحي')}</span>
-                                    ${s.subject ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded-md font-bold"><i class="fa-solid fa-book-open ml-1"></i>${escapeHtml(s.subject)}</span>` : ''}
-                                    ${s.whatsapp ? `<button type="button" onclick="openRegisteredStudentWhatsApp(${Number(s.id)})" class="text-emerald-700 font-black hover:text-emerald-900"><i class="fa-brands fa-whatsapp"></i> فتح واتساب ولي الأمر</button>` : '<span class="text-slate-400">لم يُضف رقم ولي الأمر بعد</span>'}
+                <div class="registered-student-card bg-slate-50 p-2.5 rounded-2xl border border-slate-200 mb-2 flex justify-between items-center" id="std-card-${s.id}" data-student-name="${String(s.name || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}">
+                    <div class="flex items-center gap-2">
+                        <span class="registered-student-index w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold flex items-center justify-center">${idx + 1}</span>
+                        <div>
+                            <h5 class="font-extrabold text-xs text-slate-800">${s.name}</h5>
+                            <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[10px] text-slate-500 font-medium">
+                                <span><i class="fa-solid fa-layer-group text-indigo-500"></i> ${escapeHtml(s.class)} (${escapeHtml(s.section)})</span>
+                                <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-1.5 py-0.2 rounded-md font-bold">${escapeHtml(s.studyType || 'صباحي')}</span>
+                                ${s.subject ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded-md font-bold"><i class="fa-solid fa-book-open ml-1"></i>${escapeHtml(s.subject)}</span>` : ''}
+                                <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                                    ${s.whatsapp
+                                        ? `<button type="button" onclick="openStudentWhatsApp('${String(s.whatsapp).replace(/'/g, '')}')" class="text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg font-black hover:bg-emerald-100 flex items-center gap-1"><i class="fa-brands fa-whatsapp text-xs"></i><span dir="ltr">${escapeHtml(s.whatsapp)}</span></button>
+                                           <button type="button" onclick="setGuardianWhatsApp(${s.id})" class="text-[9px] bg-slate-100 text-slate-600 border border-slate-200 px-1.5 py-1 rounded-lg font-bold hover:bg-slate-200" title="تعديل رقم واتساب ولي الأمر"><i class="fa-solid fa-pen"></i></button>`
+                                        : `<button type="button" onclick="setGuardianWhatsApp(${s.id})" class="text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg font-black hover:bg-emerald-100 flex items-center gap-1"><i class="fa-brands fa-whatsapp text-xs"></i><span>إضافة واتساب ولي الأمر</span></button>`
+                                    }
                                 </div>
                             </div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="editStudentData(${Number(s.id)})" class="bg-slate-900 text-amber-400 px-2.5 py-1 rounded-xl font-bold text-[10px] hover:bg-slate-800 transition-colors shadow-xs flex items-center gap-1">
-                                <i class="fa-solid fa-pen-to-square"></i><span>تعديل</span>
-                            </button>
-                            <button type="button" onclick="deleteStudentData(${Number(s.id)})" class="bg-rose-50 text-rose-600 border border-rose-200 px-2 py-1 rounded-xl font-bold text-[10px] hover:bg-rose-100 transition-colors flex items-center gap-1" aria-label="حذف الطالب">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-1.5 pr-7">
-                        <label class="text-[9px] font-bold text-slate-500" for="registered-std-whatsapp-${s.id}"><i class="fa-brands fa-whatsapp text-emerald-600 ml-1"></i>واتساب ولي الأمر:</label>
-                        <input id="registered-std-whatsapp-${s.id}" type="tel" inputmode="tel" dir="ltr" value="${escapeHtml(s.whatsapp || '')}" placeholder="07701234567" class="min-w-0 flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-[10px] font-bold outline-none" aria-label="رقم واتساب ولي أمر ${escapeHtml(s.name || '')}">
-                        <button type="button" onclick="saveRegisteredStudentWhatsApp(${Number(s.id)})" class="bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-lg px-2.5 py-1.5 text-[9px] font-black"><i class="fa-solid fa-floppy-disk ml-1"></i>حفظ الرقم</button>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="editStudentData(${s.id})" class="bg-slate-900 text-amber-400 px-2.5 py-1 rounded-xl font-bold text-[10px] hover:bg-slate-800 transition-colors shadow-xs flex items-center gap-1">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>تعديل</span>
+                        </button>
+                        <button onclick="deleteStudentData(${s.id})" class="bg-rose-50 text-rose-600 border border-rose-200 px-2 py-1 rounded-xl font-bold text-[10px] hover:bg-rose-100 transition-colors flex items-center gap-1" aria-label="حذف الطالب">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
                     </div>
                 </div>
             `).join('');
 
             container.innerHTML = `
                 <div class="space-y-2">
-                    <p class="text-[10px] text-slate-500 font-bold mb-2">قائمة الطلبة المسجلين مرتبة أبجدياً. أضف رقم واتساب ولي الأمر لكل طالب واحفظه لفتح المحادثة مباشرةً.</p>
+                    <p class="text-[10px] text-slate-500 font-bold mb-2">قائمة الطلبة المسجلين مرتبة أبجدياً، مع إمكانية التواصل المباشر عبر واتساب ولي الأمر:</p>
                     <div class="relative mb-2">
                         <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
                         <input id="registered-students-search" type="search" oninput="filterRegisteredStudentsList()" placeholder="ابحث عن اسم طالب..." autocomplete="off" class="w-full bg-slate-50 border border-slate-200 rounded-xl pr-8 pl-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-slate-900">
@@ -6008,40 +6022,6 @@
                     </div>
                 </div>
             `;
-        }
-
-        function saveRegisteredStudentWhatsApp(studentId) {
-            const student = (appState.students || []).find(st => String(st.id) === String(studentId));
-            const input = document.getElementById(`registered-std-whatsapp-${studentId}`);
-            if (!student || !input) return;
-            const phone = String(input.value || '').trim();
-            if (phone) {
-                const digits = phone.replace(/\D/g, '');
-                if (digits.length < 7 || digits.length > 15) {
-                    showToast('يرجى إدخال رقم واتساب صحيح لولي الأمر', 'error');
-                    input.focus();
-                    return;
-                }
-            }
-            student.whatsapp = phone;
-            persistLocalState();
-            const searchValue = document.getElementById('registered-students-search')?.value || '';
-            renderRegisteredStudentsList(document.getElementById('modal-body'));
-            const searchInput = document.getElementById('registered-students-search');
-            if (searchInput) {
-                searchInput.value = searchValue;
-                filterRegisteredStudentsList();
-            }
-            showToast(phone ? 'تم حفظ رقم واتساب ولي الأمر للطالب' : 'تم حذف رقم واتساب ولي الأمر');
-        }
-
-        function openRegisteredStudentWhatsApp(studentId) {
-            const student = (appState.students || []).find(st => String(st.id) === String(studentId));
-            if (!student || !student.whatsapp) {
-                showToast('لم تتم إضافة رقم واتساب لهذا الطالب بعد', 'error');
-                return;
-            }
-            openStudentWhatsApp(student.whatsapp);
         }
 
         function filterRegisteredStudentsList() {
@@ -6124,7 +6104,7 @@
                         <p class="text-[9px] text-slate-400 mt-1">تُعرض المواد المسجلة في النظام فقط.</p>
                     </div>
                     <div>
-                        <label class="block text-[10px] font-bold text-slate-600 mb-1">رقم واتساب (اختياري):</label>
+                        <label class="block text-[10px] font-bold text-slate-600 mb-1">رقم واتساب ولي الأمر (اختياري):</label>
                         <input id="edit-std-whatsapp" type="tel" inputmode="tel" dir="ltr" value="${escapeHtml(s.whatsapp || '')}" placeholder="07701234567" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-bold outline-none">
                     </div>
                     <div class="pt-2 flex gap-2">
@@ -7138,13 +7118,33 @@
             } catch (_) {}
 
             if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-                navigator.serviceWorker.register('./sw.js', { scope: './' })
-                    .then(reg => {
-                        console.log('Smart Teacher PWA ServiceWorker registered:', reg.scope);
-                    })
-                    .catch(err => {
-                        console.warn('ServiceWorker registration failed:', err);
+                const swCode = `
+                    const CACHE_NAME = 'smart-teacher-pro-v1';
+                    self.addEventListener('install', e => {
+                        self.skipWaiting();
+                        e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./']).catch(() => {})));
                     });
+                    self.addEventListener('activate', e => {
+                        e.waitUntil(self.clients.claim());
+                    });
+                    self.addEventListener('fetch', e => {
+                        if (e.request.method !== 'GET') return;
+                        const url = new URL(e.request.url);
+                        if (url.hostname.includes('workers.dev')) return;
+                        e.respondWith(
+                            fetch(e.request).then(res => {
+                                const copy = res.clone();
+                                caches.open(CACHE_NAME).then(c => c.put(e.request, copy)).catch(() => {});
+                                return res;
+                            }).catch(() => caches.match(e.request).then(r => r || caches.match('./')))
+                        );
+                    });
+                `;
+                try {
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                } catch (_) {}
             }
 
             window.addEventListener('beforeinstallprompt', (e) => {
@@ -7154,6 +7154,13 @@
                     const banner = document.getElementById('pwa-install-banner');
                     if (banner) banner.style.display = 'block';
                 }
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredPwaPrompt = null;
+                const banner = document.getElementById('pwa-install-banner');
+                if (banner) banner.style.display = 'none';
+                showToast('تم تثبيت البرنامج كتطبيق مستقل على جهازك بنجاح ✓');
             });
 
             // إظهار تلميح التثبيت لأجهزة iPhone / iPad في Safari
@@ -7167,30 +7174,125 @@
             }
         }
 
-        function triggerPwaInstall() {
+        function detectClientDeviceProfile() {
+            const ua = navigator.userAgent || '';
+            const platform = navigator.platform || '';
+            const isIOS = (/iPad|iPhone|iPod/.test(ua) || (platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.MSStream;
+            const isAndroid = /Android/i.test(ua);
+            const isWindows = /Win/i.test(platform) || /Windows/i.test(ua);
+            const isMac = /Mac/i.test(platform) && !isIOS;
             const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-            if (isStandalone) {
-                showToast('البرنامج مثبت بالفعل على هذا الجهاز');
+            const isEdge = /Edg\//i.test(ua);
+            const isChrome = /Chrome\//i.test(ua) && !isEdge;
+            const isSafari = /Safari\//i.test(ua) && !/Chrome|CriOS|FxiOS|Edg/i.test(ua);
+            let deviceLabel = 'حاسوب مكتبي';
+            let deviceIcon = 'fa-desktop';
+            if (isIOS) { deviceLabel = /iPad/i.test(ua) ? 'آيباد (iPadOS)' : 'آيفون (iOS)'; deviceIcon = 'fa-brands fa-apple'; }
+            else if (isAndroid) { deviceLabel = 'هاتف / لوحي أندرويد (Android)'; deviceIcon = 'fa-brands fa-android'; }
+            else if (isWindows) { deviceLabel = 'حاسوب ويندوز (Windows)'; deviceIcon = 'fa-brands fa-windows'; }
+            else if (isMac) { deviceLabel = 'حاسوب ماك (macOS)'; deviceIcon = 'fa-brands fa-apple'; }
+            return { isIOS, isAndroid, isWindows, isMac, isStandalone, isEdge, isChrome, isSafari, deviceLabel, deviceIcon };
+        }
+
+        function triggerPwaInstall() {
+            if (deferredPwaPrompt) {
+                deferredPwaPrompt.prompt();
+                deferredPwaPrompt.userChoice.then(choice => {
+                    if (choice && choice.outcome === 'accepted') {
+                        showToast('تم تثبيت البرنامج كتطبيق على جهازك بنجاح ✓');
+                    }
+                }).finally(() => {
+                    deferredPwaPrompt = null;
+                    const banner = document.getElementById('pwa-install-banner');
+                    if (banner) banner.style.display = 'none';
+                });
+            } else {
+                installPwaAutomaticallyFromSettings();
+            }
+        }
+
+        function installPwaAutomaticallyFromSettings() {
+            const dev = detectClientDeviceProfile();
+            if (dev.isStandalone) {
+                showToast(`البرنامج مثبت ويعمل كتطبيق مستقل على ${dev.deviceLabel} بالفعل ✓`);
                 return;
             }
             if (deferredPwaPrompt) {
-                const installPrompt = deferredPwaPrompt;
-                deferredPwaPrompt = null;
-                installPrompt.prompt();
-                installPrompt.userChoice.then((choice) => {
+                deferredPwaPrompt.prompt();
+                deferredPwaPrompt.userChoice.then(choice => {
+                    if (choice && choice.outcome === 'accepted') {
+                        showToast(`تم بدء التثبيت التلقائي للبرنامج على ${dev.deviceLabel} ✓`);
+                    }
+                }).finally(() => {
+                    deferredPwaPrompt = null;
                     const banner = document.getElementById('pwa-install-banner');
                     if (banner) banner.style.display = 'none';
-                    if (choice && choice.outcome === 'accepted') showToast('تم بدء تثبيت البرنامج على الجهاز');
-                }).catch(() => {
-                    showToast('تعذر إكمال التثبيت من المتصفح', 'error');
                 });
-            } else {
-                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-                const message = isIOS
-                    ? 'لتثبيت البرنامج على iPhone أو iPad:\n1. افتح الصفحة باستخدام Safari.\n2. اضغط زر المشاركة (⬆️).\n3. اختر «إضافة إلى الشاشة الرئيسية».\n\nملاحظة: يجب فتح البرنامج من رابط HTTPS.'
-                    : 'لتثبيت البرنامج على الجهاز:\n1. افتح قائمة المتصفح (⋮) في Chrome أو Edge.\n2. اختر «تثبيت التطبيق» أو «Install App».\n\nإذا لم يظهر خيار التثبيت، افتح البرنامج من رابط HTTPS وتأكد من توفر ملف sw.js بجانب ملف HTML.';
-                alert(message);
+                return;
             }
+
+            currentModalType = 'install_pwa_modal';
+            const modal = document.getElementById('action-modal');
+            const box = document.getElementById('modal-box');
+            const titleEl = document.getElementById('modal-title');
+            const subtitleEl = document.getElementById('modal-subtitle');
+            const bodyEl = document.getElementById('modal-body');
+            const iconEl = document.getElementById('modal-icon');
+            const submitBtn = document.getElementById('modal-submit-btn');
+
+            if (titleEl) titleEl.innerText = 'تثبيت البرنامج تلقائياً (PWA)';
+            if (subtitleEl) subtitleEl.innerText = `الجهاز المكتشف: ${dev.deviceLabel}`;
+            if (iconEl) iconEl.className = 'fa-solid fa-download';
+            if (submitBtn) submitBtn.style.display = 'none';
+
+            let instructionsHtml = '';
+            if (dev.isIOS) {
+                instructionsHtml = `
+                    <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-950 leading-relaxed font-bold space-y-1.5">
+                        <p class="text-xs font-black text-amber-900"><i class="fa-brands fa-apple ml-1"></i> تثبيت التطبيق على ${dev.deviceLabel}:</p>
+                        <p>1. افتح الصفحة عبر متصفح <strong>Safari</strong> ثم اضغط زر <strong>المشاركة (⬆️)</strong> أسفل الشاشة.</p>
+                        <p>2. مرّر للأسفل واختر <strong>"إضافة إلى الشاشة الرئيسية" (Add to Home Screen)</strong>.</p>
+                        <p>3. اضغط <strong>إضافة (Add)</strong> ليظهر البرنامج كأيقونة مستقلة على شاشتك.</p>
+                    </div>`;
+            } else if (dev.isAndroid) {
+                instructionsHtml = `
+                    <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-[11px] text-emerald-950 leading-relaxed font-bold space-y-1.5">
+                        <p class="text-xs font-black text-emerald-900"><i class="fa-brands fa-android ml-1"></i> تثبيت التطبيق على ${dev.deviceLabel}:</p>
+                        <p>1. تأكد من فتح الرابط عبر متصفح <strong>Google Chrome</strong>.</p>
+                        <p>2. اضغط على زر القائمة <strong>(⋮)</strong> أعلى المتصفح واختر <strong>"تثبيت التطبيق" (Install App)</strong> أو <strong>"الإضافة إلى الشاشة الرئيسية"</strong>.</p>
+                        <p>3. سيُثبت البرنامج تلقائياً في قائمة التطبيقات ويعمل بملء الشاشة.</p>
+                    </div>`;
+            } else {
+                instructionsHtml = `
+                    <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3 text-[11px] text-sky-950 leading-relaxed font-bold space-y-1.5">
+                        <p class="text-xs font-black text-sky-900"><i class="${dev.deviceIcon} ml-1"></i> تثبيت البرنامج على ${dev.deviceLabel}:</p>
+                        <p>1. افتح الرابط عبر متصفح <strong>Google Chrome</strong> أو <strong>Microsoft Edge</strong>.</p>
+                        <p>2. اضغط على أيقونة التثبيت <i class="fa-solid fa-desktop mx-0.5"></i> في شريط العنوان بالأعلى، أو من قائمة المتصفح (<strong>⋮</strong>) اختر <strong>"تثبيت منظومة المدرس الذكي Pro" (Install App)</strong>.</p>
+                        <p>3. سيُضاف البرنامج تلقائياً إلى سطح المكتب وقائمة البرامج.</p>
+                    </div>`;
+            }
+
+            bodyEl.innerHTML = `
+                <div class="space-y-3">
+                    <div class="rounded-2xl bg-slate-900 text-white p-3.5 flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-lg shrink-0"><i class="${dev.deviceIcon}"></i></div>
+                        <div>
+                            <h4 class="font-black text-xs">تثبيت منظومة المدرس الذكي Pro</h4>
+                            <p class="text-[10px] text-amber-300 font-bold mt-0.5">نوع الجهاز: ${dev.deviceLabel}</p>
+                            <p class="text-[9px] text-slate-300 mt-0.5">يعمل كتطبيق مستقل وسريع بواجهة كاملة وحفظ محلي +1GB.</p>
+                        </div>
+                    </div>
+                    ${instructionsHtml}
+                    ${location.protocol === 'file:' ? `
+                        <div class="rounded-2xl bg-rose-50 border border-rose-200 p-2.5 text-[10px] text-rose-800 font-bold">
+                            <i class="fa-solid fa-circle-info ml-1"></i> ملاحظة: أنت تفتح الملف محلياً (file://). لتفعيل التثبيت التلقائي بنقرة واحدة، افتح البرنامج من رابط الاستضافة (HTTPS).
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-95');
+            box.classList.add('scale-100');
         }
 
         function dismissPwaBanner() {
@@ -7316,27 +7418,18 @@
             }
         }
 
-        const LICENSE_REVERIFY_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000; // إعادة التحقق كل 7 أيام
-
-        function isLifetimeLicensePlan(plan) {
-            const normalizedPlan = String(plan || '').trim().toLowerCase();
-            return ['lifetime', 'permanent', 'forever'].includes(normalizedPlan) || normalizedPlan.includes('دائم') || normalizedPlan.includes('مدى الحياة');
+        function isTrialLicensePlan(plan) {
+            const p = String(plan || '').trim().toLowerCase();
+            return p === 'trial' || p === 'demo' || p === 'تجريبي' || p.includes('trial') || p.includes('demo');
         }
 
-        async function checkAppLicenseOnStartup() {
+        async function runPeriodicLicenseVerification() {
             const stored = getStoredLicenseData();
-            if (!stored || !stored.code) {
-                showLicenseGate();
-                return false;
-            }
-
-            // التفعيل الدائم لا يحتاج إلى إعادة تحقق دورية أو اتصال بالخادم بعد نجاح التفعيل الأول.
-            if (isLifetimeLicensePlan(stored.plan)) {
+            if (!stored || !stored.code) return false;
+            if (stored.plan === 'lifetime') {
                 hideLicenseGate();
                 return true;
             }
-
-            // 1. التحقق من انتهاء مدة الاشتراك الإجمالية محلياً (للباقات التجريبية / الشهرية / السنوية)
             if (stored.expiresAt) {
                 const expTime = new Date(stored.expiresAt).getTime();
                 if (Number.isFinite(expTime) && Date.now() > expTime) {
@@ -7345,35 +7438,47 @@
                     return false;
                 }
             }
+            const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
+            const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+            const isTrial = isTrialLicensePlan(stored.plan);
+            const intervalMs = isTrial ? THREE_HOURS_MS : SEVEN_DAYS_MS;
+            const lastVerified = stored.lastVerifiedAt ? new Date(stored.lastVerifiedAt).getTime() : 0;
 
-            // 2. التحقق الدوري كل 7 أيام للسماح بالعمل بدون إنترنت بين عمليات التحقق
-            const lastVerifiedMs = stored.lastVerifiedAt ? new Date(stored.lastVerifiedAt).getTime() : 0;
-            const elapsedSinceLastVerify = Date.now() - lastVerifiedMs;
-
-            if (Number.isFinite(lastVerifiedMs) && lastVerifiedMs > 0 && elapsedSinceLastVerify < LICENSE_REVERIFY_INTERVAL_MS) {
-                // لم تمر 7 أيام بعد -> يعمل البرنامج أوفلاين بالكامل دون أي اتصال بالسيرفر
-                hideLicenseGate();
-                return true;
+            if (!Number.isFinite(lastVerified) || (Date.now() - lastVerified) >= intervalMs) {
+                if (isTrial) {
+                    // للرمز التجريبي: كل 3 ساعات يطلب تحققاً مباشراً من السحابة
+                    const res = await verifyLicenseWithCloudflare(stored.code, true);
+                    if (!res.valid) {
+                        if (res.networkError) {
+                            showLicenseGate('انتهت مهلة الـ 3 ساعات للنسخة التجريبية. يرجى الاتصال بالإنترنت للتحقق من صلاحية الرمز التجريبي.', true);
+                        } else {
+                            showLicenseGate(res.message || 'انتهت صلاحية الرمز التجريبي أو تم إيقافه.', true);
+                        }
+                        return false;
+                    }
+                    hideLicenseGate();
+                    return true;
+                } else {
+                    hideLicenseGate();
+                    verifyLicenseWithCloudflare(stored.code, true).then(res => {
+                        if (!res.valid && !res.networkError) {
+                            showLicenseGate(res.message || 'تم إيقاف هذا الرمز أو انتهت صلاحيته.', true);
+                        }
+                    });
+                    return true;
+                }
             }
+            hideLicenseGate();
+            return true;
+        }
 
-            // 3. انقضت 7 أيام على آخر تحقق -> يجب التحقق من السيرفر الآن لتجديد فترة العمل للأيام السبعة القادمة
-            showLicenseGate('مضت 7 أيام على آخر تحقق. جاري التحقق من صلاحية الرمز سحابياً...', false);
-            const res = await verifyLicenseWithCloudflare(stored.code, true);
-            if (res.valid) {
-                hideLicenseGate();
-                showToast('تم تجديد التحقق الدوري بنجاح (صالح لمدة 7 أيام أوفلاين) ✓');
-                return true;
-            } else if (res.networkError) {
-                const codeInput = document.getElementById('license-code-input');
-                if (codeInput && !codeInput.value) codeInput.value = stored.code;
-                showLicenseGate('انقضت مدة الـ 7 أيام للعمل بدون إنترنت. يرجى الاتصال بالإنترنت والضغط على تفعيل لتجديد التحقق.', true);
-                return false;
-            } else {
-                const codeInput = document.getElementById('license-code-input');
-                if (codeInput && !codeInput.value) codeInput.value = stored.code;
-                showLicenseGate(res.message || 'تم إيقاف هذا الرمز أو انتهت صلاحيته. يرجى إدخال رمز صالح.', true);
+        async function checkAppLicenseOnStartup() {
+            const stored = getStoredLicenseData();
+            if (!stored || !stored.code) {
+                showLicenseGate();
                 return false;
             }
+            return await runPeriodicLicenseVerification();
         }
 
         window.onload = async function() {
@@ -7417,6 +7522,11 @@
                 cleanupExpiredStudentMessages();
                 if ((appState.studentMessages || []).length !== before) persistLocalState();
             }, 60 * 60 * 1000);
+
+            // فحص دوري للتحقق من صلاحية الرمز التجريبي كل 3 ساعات حتى أثناء بقاء البرنامج مفتوحاً
+            setInterval(() => {
+                runPeriodicLicenseVerification();
+            }, 5 * 60 * 1000);
         };
     </script>
 </body>
